@@ -31,8 +31,9 @@ const AssociatedBanquetHall = () => {
                         </div>
                         <div className="relative h-64 md:h-auto order-1 lg:order-2">
                             <img
-                                src="/assets/dev-img/Shubhkamana-Banquet-Hall.png"
+                                src="/assets/dev-img/Shubhkamana-Banquet-Hall.webp"
                                 alt="Shubhkamna Banquet hall, Varanasi"
+                                loading="lazy"
                                 className="w-full h-full object-cover"
                             />
                         </div>

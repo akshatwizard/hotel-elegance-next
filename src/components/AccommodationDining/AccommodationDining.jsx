@@ -18,7 +18,7 @@ export const AccommodationDining = () => {
     const [items] = React.useState([
         {
             id: 1,
-            bigImage: "/assets/dev-img/accommodation/big-img/multi-cusine-resturant.jpg",
+            bigImage: "/assets/dev-img/accommodation/big-img/multi-cusine-resturant.webp",
             logo: "/assets/dev-img/accommodation/multi-cuisine-restaurant.jpeg",
             title: "Multi-Cuisine Restaurant",
             subtitle: "Best in Banaras",
@@ -26,7 +26,7 @@ export const AccommodationDining = () => {
         },
         {
             id: 2,
-            bigImage: "/assets/dev-img/accommodation/big-img/onex-banquet.jpg",
+            bigImage: "/assets/dev-img/accommodation/big-img/onex-banquet.webp",
             logo: "/assets/dev-img/accommodation/onex-logo.jpg",
             title: "Onex Banquet",
             subtitle: "For every Occassion",
@@ -34,14 +34,14 @@ export const AccommodationDining = () => {
         },
         {
             id: 3,
-            bigImage: "/assets/dev-img/accommodation/big-img/lounge.jpg",
+            bigImage: "/assets/dev-img/accommodation/big-img/lounge.webp",
             title: "Lounge",
             subtitle: "For Best Evenings",
             description: "Welcome to the newest hotspot in Varanasi, the exquisite Tafri Lounge at The Elegance Hotel. Nestled within one of the city's top 10 hotels, our lounge offers an unparalleled experience for locals and visitors alike."
         },
         {
             id: 4,
-            bigImage: "/assets/dev-img/accommodation/big-img/sapphire-banquet.jpg",
+            bigImage: "/assets/dev-img/accommodation/big-img/sapphire-banquet.webp",
             logo: "/assets/dev-img/accommodation/onex-logo.jpg",
             title: "Sapphire Banquet",
             subtitle: "For all Events",
@@ -49,7 +49,7 @@ export const AccommodationDining = () => {
         },
         {
             id: 5,
-            bigImage: "/assets/dev-img/accommodation/big-img/suites.jpg",
+            bigImage: "/assets/dev-img/accommodation/big-img/suites.webp",
             title: "Suites",
             subtitle: "2 Suite Rooms",
             description: "Welcome to The Elegance Hotel in Varanasi, to create an unforgettable travel experience. Our hotel rooms in Varanasi city offer a comfortable and convenient stay for travelers eager to explore."
@@ -61,7 +61,7 @@ export const AccommodationDining = () => {
                <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{
-                        backgroundImage: "url(/assets/dev-img/bg.jpg)"
+                        backgroundImage: "url(/assets/dev-img/bg.webp)"
                     }}
                 />
                 <div className="absolute inset-0 bg-black/70" />

@@ -1,6 +1,4 @@
 import { API_BASE, REVALIDATE_SECONDS } from "@/lib/config";
-import { Suspense } from 'react';
-import NearByPlaceSkeleton from './NearByPlaceSkeleton';
 import { NeatByPlaceListPage } from './near-by-place-card';
 async function getNearByPlaceUrl() {
     try {
@@ -21,9 +19,7 @@ async function getNearByPlaceUrl() {
 export default async function NearByPlaceWrapper() {
     const nearByPlaceData = await getNearByPlaceUrl();
     return (
-        <Suspense fallback={<NearByPlaceSkeleton />}>
-            <NeatByPlaceListPage initialNearByPlace={nearByPlaceData} />
-        </Suspense>
+        <NeatByPlaceListPage initialNearByPlace={nearByPlaceData} />
     );
 }
 

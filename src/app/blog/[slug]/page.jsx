@@ -45,7 +45,7 @@ export default async function Page({ params }) {
         <>
             <Breadcrumb
                 title={blogRes.data.title}
-                backgroundImage="/assets/dev-img/bread-banner/Tariff.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Tariff.webp"
                 mobileBackgroundImage=""
                 subtitle=""
             />

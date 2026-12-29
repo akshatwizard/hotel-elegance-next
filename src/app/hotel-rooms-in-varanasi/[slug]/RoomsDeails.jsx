@@ -260,7 +260,7 @@ export default function RoomDetailPage() {
                                                     >
                                                         <div className="aspect-square">
                                                             <img
-                                                                src={img}
+                                                                src={img.replace(/\.\w+$/, '-thumb.webp')}
                                                                 alt={`${room.title} thumbnail ${index + 1}`}
                                                                 className="w-full h-full object-cover"
                                                             />

@@ -18,7 +18,8 @@ async function getVideoUrl() {
 }
 
 import Banner from "./Banner";
+import { resolveBannerVideo } from "@/lib/bannerVideo";
 export default async function BannerWrapper() {
   const videoUrl = await getVideoUrl();
-  return <Banner initialVideo={videoUrl} />;
+  return <Banner initialVideo={resolveBannerVideo(videoUrl)} />;
 }

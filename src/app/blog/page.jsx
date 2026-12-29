@@ -1,9 +1,7 @@
 import { buildMetadata } from "@/utils/metadata";
 import { getAllBlogs } from "@/lib/blogs";
-import { Suspense } from "react";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import BlogList from "./BlogList";
-import BlogSkeleton from "./BlogSkeleton";
 
 async function getBlogList() {
     try {
@@ -27,16 +25,14 @@ export default async function BlogPage() {
         <>
             <Breadcrumb
                 title="Blog" heading="Varanasi Travel & Hotel Blog"
-                backgroundImage="/assets/dev-img/bread-banner/Tariff.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Tariff.webp"
                 mobileBackgroundImage=""
                 subtitle=""
             />
 
             <section className="section-spa padding-b-50 list-blog-section">
                 <div className="container">
-                    <Suspense fallback={<BlogSkeleton />}>
-                        <BlogList initialBlogData={blogData} />
-                    </Suspense>
+                    <BlogList initialBlogData={blogData} />
                 </div>
             </section>
         </>

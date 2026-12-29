@@ -60,7 +60,7 @@ export default async function BanquetsPage() {
         <>
             <Breadcrumb 
                 title="Banquets" heading="Banquet Halls in Varanasi near BHU & DLW" 
-                backgroundImage="/assets/dev-img/bread-banner/Banquet.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Banquet.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Banquets.jpg"
                 subtitle=""
             />

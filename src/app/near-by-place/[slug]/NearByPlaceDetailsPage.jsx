@@ -19,7 +19,7 @@ export default function NearByPlaceDetailsPage({ initialData }) {
         <>
             <Breadcrumb
                 title={place.title}
-                backgroundImage="/assets/dev-img/bread-banner/Rooms.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Rooms.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Rooms.jpg"
                 subtitle=""
             />

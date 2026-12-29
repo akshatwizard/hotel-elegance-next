@@ -36,7 +36,7 @@ export default async function FacilitiesPage() {
         <>
             <Breadcrumb 
                 title="Facilities" heading="Hotel Facilities at The Elegance, Varanasi" 
-                backgroundImage="/assets/dev-img/bread-banner/Facilities.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Facilities.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Facilities.jpg"
                 subtitle=""
             />
@@ -78,7 +78,7 @@ export default async function FacilitiesPage() {
                                                         loading="lazy"
                                                         width={250}
                                                         height={200}
-                                                        sizes='100'
+                                                        sizes='250px'
                                                     />
                                                 </figure>
                                             </a>

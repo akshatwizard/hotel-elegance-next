@@ -51,7 +51,7 @@ export default async function GalleryPage({ searchParams }) {
         <>
             <Breadcrumb
                 title="Gallery" heading="Photo Gallery of The Elegance, Varanasi"
-                backgroundImage="/assets/dev-img/bread-banner/elegance-best-hotel-varanasi.jpeg"
+                backgroundImage="/assets/dev-img/bread-banner/elegance-best-hotel-varanasi.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Gallery.jpg"
                 subtitle=""
             />
