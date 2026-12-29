@@ -176,7 +176,7 @@ export default function ContactUsPage() {
                                 </address>
                                 <div className="mt-4">
                                     <a
-                                        href="https://maps.google.com/maps?width=1405&height=568&hl=en&q=Kakarmatta N.10/60 AM Kakarmatta, DLW Varanasi (U.P) 221004, Varanasi, Uttar Pradesh 221004&t=&z=14&ie=UTF8&iwloc=B&output=embed"
+                                        href={SITE_INFO.mapUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center text-[#410f06]! font-medium hover:text-primary/80 transition-colors duration-300"

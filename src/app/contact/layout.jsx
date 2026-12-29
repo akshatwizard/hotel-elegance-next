@@ -1,4 +1,6 @@
 import JsonLd from "@/components/JsonLd";
+import SeoGuide from "@/components/SeoGuide/SeoGuide";
+import { contactGuide } from "@/data/seoContent";
 import { hotelSchema } from "@/lib/seo";
 import { buildMetadata } from "@/utils/metadata";
 
@@ -14,6 +16,7 @@ export default function ContactUsLayout({ children }) {
     <>
       <JsonLd data={hotelSchema()} />
       {children}
+      <SeoGuide content={contactGuide} />
     </>
   );
 }

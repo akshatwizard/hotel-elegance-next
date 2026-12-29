@@ -117,7 +117,7 @@ export default function RestaurantPage() {
                                             <div className="rx-menu-tabs-contact">
                                                 <div className="inner-menu active-menu">
                                                     <div className="sub-contact">
-                                                        <h5>Unmatched Pampering at Elegance</h5>
+                                                        <h3>Unmatched Pampering at Elegance</h3>
                                                         <p>
                                                             Experience unparalleled luxury as we strive to pamper you at every step. Our pride lies in the exquisite Urban Chaupal Restaurant, a signature dining experience at Hotel Elegance, promising an unforgettable culinary journey.
                                                         </p>
@@ -125,7 +125,7 @@ export default function RestaurantPage() {
                                                 </div>
                                                 <div className="inner-menu">
                                                     <div className="sub-contact">
-                                                        <h5>A Haven for Multi Cuisine Lovers</h5>
+                                                        <h3>A Haven for Multi Cuisine Lovers</h3>
                                                         <p>
                                                             Urban Chaupal in Varanasi is a hidden gem, renowned for its unparalleled Multi cuisine. A paradise for food lovers with Vegetarian & Non Vegetarian options, from Indian, Mughlai, Chinese & Continental Cuisines, with captivating interiors, it offers a unique and delightful dining experience.
                                                         </p>
@@ -133,7 +133,7 @@ export default function RestaurantPage() {
                                                 </div>
                                                 <div className="inner-menu">
                                                     <div className="sub-contact">
-                                                        <h5>Casual Elegance, Timeless Taste</h5>
+                                                        <h3>Casual Elegance, Timeless Taste</h3>
                                                         <p>
                                                             Urban Chaupal's casual yet classy ambiance invites repeat visits, showcasing unbeatable cuisine crafted by dedicated chefs. Indulge in a gastronomic adventure with delectable Indian and global dishes.
                                                         </p>
@@ -141,7 +141,7 @@ export default function RestaurantPage() {
                                                 </div>
                                                 <div className="inner-menu">
                                                     <div className="sub-contact">
-                                                        <h5>Capture Moments of Delight</h5>
+                                                        <h3>Capture Moments of Delight</h3>
                                                         <p>Indulge in Urban Chaupal's enchanting ambiance, capturing picturesque moments for a visual delight on social media. Come, savor, and create lasting memories with every delectable bite!</p>
                                                     </div>
 

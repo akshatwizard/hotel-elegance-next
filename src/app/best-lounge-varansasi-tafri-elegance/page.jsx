@@ -3,6 +3,10 @@ import { API_BASE, REVALIDATE_SECONDS } from "@/lib/config";
 import React from 'react';
 import ImageComponent from './ImageComponent';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
+import JsonLd from '@/components/JsonLd';
+import SeoGuide from '@/components/SeoGuide/SeoGuide';
+import { loungeGuide } from '@/data/seoContent';
+import { loungeSchema } from '@/lib/seo';
 async function getTafriLoungeImages() {
     try {
         const res = await fetch(
@@ -32,6 +36,7 @@ export default async function TafriLoungePage() {
     const imagesData = await getTafriLoungeImages();
     return (
         <>
+            <JsonLd data={loungeSchema()} />
             <Breadcrumb 
                 title="Tafri Lounge by Elegance" heading="Tafri Lounge - Best Lounge in Varanasi" 
                 backgroundImage="/assets/dev-img/bread-banner/Taffri.webp"
@@ -113,6 +118,7 @@ export default async function TafriLoungePage() {
                 </div>
             </section>
             <ImageComponent imagesData={imagesData} />
+            <SeoGuide content={loungeGuide} />
         </>
     )
 }

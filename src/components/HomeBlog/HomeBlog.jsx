@@ -31,9 +31,9 @@ export const HomeBlog = ({ initialBlogData }) => {
                                 Blogs
                             <RightShapeSVG />
                             </p>
-                            <h4>
+                            <h2 className="as-h4">
                                 Special Features
-                            </h4>
+                            </h2>
                         </div>
                     </div>
 
@@ -55,7 +55,7 @@ export const HomeBlog = ({ initialBlogData }) => {
                                             </div>
                                         </div>
                                         <div className="spa-contact">
-                                            <h4>{blog.title}</h4>
+                                            <h3>{blog.title}</h3>
                                             <p className="mb-1 line-clamp-3">
                                                 {blog.short_desc}
                                             </p>

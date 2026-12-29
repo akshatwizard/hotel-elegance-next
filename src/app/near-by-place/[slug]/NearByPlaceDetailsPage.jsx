@@ -44,7 +44,7 @@ export default function NearByPlaceDetailsPage({ initialData }) {
                                         />
                                     </div>
                                     <div className="blog-details-contact">
-                                        <h2 className="mt-2 mb-2">{place.title}</h2>
+                                        <p className="post-title mt-2 mb-2">{place.title}</p>
                                         <p>
                                             {place.short_desc}
                                         </p>

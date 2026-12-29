@@ -209,6 +209,201 @@ export const roomsGuide = {
   ],
 };
 
+// ---- Restaurant, lounge and contact pages --------------------------------
+// Opening hours, menu prices and Tafri's timings are deliberately NOT shown:
+// the hotel has not confirmed them.
+export const restaurantGuide = {
+  heading: "Urban Chaupal: Multi-Cuisine Family Restaurant on DLW Road, Varanasi",
+  intro: [
+    "Urban Chaupal is the restaurant at The Elegance, a 3-star boutique hotel on DLW Road near Banaras Railway Station and close to BLW. The menu covers Indian, Mughlai, Chinese and Continental food, so a family with different tastes can eat at one table.",
+  ],
+  facts: [
+    { label: "Cuisines", value: "Indian, Mughlai, Chinese, Continental" },
+    { label: "Food", value: "Vegetarian and non-vegetarian" },
+    { label: "Location", value: "The Elegance Hotel, DLW Road, Kakarmatta" },
+    { label: "Parking", value: "Available at the hotel" },
+    { label: "Alcohol", value: "Not served" },
+    { label: "Table booking", value: "Call +91 88107 19088" },
+  ],
+  sections: [
+    {
+      title: "Dishes to try",
+      list: [
+        "Vegetarian: Dal Makhani, Paneer Butter Masala, Chana Masala",
+        "Mughlai: Chicken Korma, Mutton Rogan Josh, Biryani",
+        "Chinese: Veg Hakka Noodles, Gobi Manchurian, Vegetable Spring Rolls",
+        "Italian and Continental: Margherita Pizza, Spaghetti Aglio e Olio, Chicken Alfredo",
+      ],
+    },
+    {
+      title: "Family meals and celebrations",
+      body: [
+        "Planning a birthday, an anniversary or a family get-together? For a small group, call ahead and we will arrange your table. For 300 guests or more, our banquet halls are in the same hotel.",
+      ],
+    },
+    {
+      title: "How to reach us",
+      list: [
+        "Banaras Railway Station: around 5 minutes",
+        "BHU main gate: about 4.5 km, around 15 minutes",
+        "Varanasi Junction (Cant): around 20 minutes",
+        "Assi Ghat: about 5 to 6 km, around 25 minutes",
+      ],
+    },
+  ],
+  links: [
+    { href: "/blog/urban-chaupal", label: "More about Urban Chaupal" },
+    { href: "/best-lounge-varansasi-tafri-elegance", label: "Tafri Lounge" },
+    { href: "/best-banquet-budget-varanasi", label: "Banquet halls" },
+    { href: "/contact", label: "Directions and contact" },
+  ],
+  faqs: [
+    {
+      q: "Does Urban Chaupal serve vegetarian food?",
+      a: "Yes. The menu has vegetarian and non-vegetarian dishes across Indian, Mughlai, Chinese and Continental cuisines.",
+    },
+    {
+      q: "Do I need to book a table?",
+      a: "Walk-in guests are welcome. At busy times and for groups, it is better to call +91 88107 19088 first.",
+    },
+    {
+      q: "Can you cater for allergies or a special diet?",
+      a: "Tell our staff what you need when you order or book, and we will do our best to arrange it.",
+    },
+    {
+      q: "Is breakfast included for hotel guests?",
+      a: "Yes. Breakfast is included in the room tariff for all in-house guests.",
+    },
+    {
+      q: "Is alcohol served?",
+      a: "No. Alcohol is not served anywhere in the hotel. You can order mocktails and other non-alcoholic drinks.",
+    },
+    {
+      q: "Is parking available?",
+      a: "Yes, parking is available at the hotel.",
+    },
+  ],
+};
+
+export const loungeGuide = {
+  heading: "Tafri Lounge: an Alcohol-Free Lounge near BHU, Varanasi",
+  intro: [
+    "Tafri is the lounge at The Elegance on DLW Road, near Banaras Railway Station and about 15 minutes from BHU. It serves mocktails and other non-alcoholic drinks, with music, and guests of all ages are welcome. It is a comfortable place to meet friends or take the family out in the evening.",
+  ],
+  facts: [
+    { label: "Drinks", value: "Mocktails and non-alcoholic drinks" },
+    { label: "Alcohol", value: "Not served" },
+    { label: "Suitable for", value: "Friends, couples and families" },
+    { label: "Location", value: "The Elegance Hotel, DLW Road, Kakarmatta" },
+    { label: "Parking", value: "Available at the hotel" },
+    { label: "Enquiries", value: "Call +91 88107 19088" },
+  ],
+  sections: [
+    {
+      title: "What to expect",
+      list: [
+        "Signature and classic mocktails, or one made to your taste",
+        "Music that ranges from soft melodies to lively beats",
+        "A relaxed setting for birthdays and small get-togethers",
+        "Urban Chaupal, our multi-cuisine restaurant, in the same hotel",
+      ],
+    },
+    {
+      title: "How to reach Tafri",
+      list: [
+        "Banaras Railway Station: around 5 minutes",
+        "BHU main gate: about 4.5 km, around 15 minutes",
+        "Assi Ghat: about 5 to 6 km, around 25 minutes",
+      ],
+    },
+  ],
+  links: [
+    { href: "/budget-restaurant-varanasi", label: "Urban Chaupal restaurant" },
+    { href: "/gallery", label: "Photos" },
+    { href: "/contact", label: "Directions and contact" },
+  ],
+  faqs: [
+    {
+      q: "Does Tafri Lounge serve alcohol?",
+      a: "No. Tafri serves mocktails and other non-alcoholic drinks only.",
+    },
+    {
+      q: "Can families and children visit?",
+      a: "Yes. Tafri is planned for all ages.",
+    },
+    {
+      q: "How far is Tafri Lounge from BHU?",
+      a: "About 4.5 km from the BHU main gate, around 15 minutes by taxi.",
+    },
+    {
+      q: "Can I celebrate a birthday at Tafri?",
+      a: "Call +91 88107 19088 with your date and number of guests, and our team will tell you what can be arranged.",
+    },
+  ],
+};
+
+export const contactGuide = {
+  heading: "How to Reach The Elegance Hotel, Varanasi",
+  intro: [
+    "The Elegance is at N 10/60, Kakarmatta, on DLW Road, about 5 minutes from Banaras Railway Station and close to BLW. Pickup and drop is available, so share your train or flight details when you book.",
+  ],
+  sections: [
+    {
+      title: "Travel time to the hotel",
+      list: [
+        "Banaras Railway Station: around 5 minutes",
+        "Varanasi Junction (Cant): around 20 minutes",
+        "Babatpur Airport: 25 to 30 minutes by car",
+        "BHU main gate: about 4.5 km, around 15 minutes",
+        "Assi Ghat: about 5 to 6 km, around 25 minutes",
+        "Kashi Vishwanath Temple: about 6 km, around 30 minutes",
+      ],
+    },
+    {
+      title: "Which station should I book my train to?",
+      body: [
+        "Banaras Railway Station is the nearest to the hotel. Varanasi has more than one large station, so check the name on your ticket. If your train stops at Varanasi Junction, also called Cant, allow around 20 minutes to reach us.",
+      ],
+    },
+    {
+      title: "What to send with your enquiry",
+      list: [
+        "Rooms: your dates, number of guests and room type",
+        "Banquets: the event date, guest count and type of function",
+        "Pickup: your train or flight number and arrival time",
+      ],
+    },
+  ],
+  links: [
+    { href: "/hotel-rooms-in-varanasi", label: "Rooms" },
+    { href: "/tariff", label: "Tariff" },
+    { href: "/best-banquet-budget-varanasi", label: "Banquet halls" },
+    { href: "/near-by-place", label: "Places near the hotel" },
+  ],
+  faqs: [
+    {
+      q: "Which railway station is closest to The Elegance?",
+      a: "Banaras Railway Station, about 5 minutes away. Varanasi Junction (Cant) is around 20 minutes away.",
+    },
+    {
+      q: "How far is the hotel from Varanasi airport?",
+      a: "Babatpur Airport is 25 to 30 minutes away by car.",
+    },
+    {
+      q: "Do you offer pickup from the station or airport?",
+      a: "Pickup and drop service is available. Share your arrival details when you book.",
+    },
+    {
+      q: "What are the check-in and check-out times?",
+      a: "Check-in is at 12:00 PM and check-out is at 11:00 AM.",
+    },
+    {
+      q: "Is parking available?",
+      a: "Yes, parking is available for guests.",
+    },
+  ],
+};
+
 // ---- Room detail pages -------------------------------------------------
 const commonRoomFaqs = [
   { q: "Is breakfast included?", a: "Yes. Breakfast is included in the room tariff for all in-house guests." },
@@ -342,6 +537,29 @@ export function blogStayBlock(slug = "") {
 
 // Extra guide content for blog posts already close to page one for room searches.
 export const blogGuides = {
+  "ganga-aarti-timing-varanasi-2026-dashashwamedh-vs-assi-ghat": {
+    heading: "Assi Ghat and Dashashwamedh Ghat aarti: quick answers",
+    intro: [
+      "Aarti times follow sunrise and sunset, so they move a little through the year. Reach the ghat at least 30 minutes early, and earlier on weekends and festival days.",
+    ],
+    facts: [
+      { label: "Assi Ghat, morning", value: "Around 5:00 AM (Mar to Oct), 5:30 AM (Nov to Feb)" },
+      { label: "Assi Ghat, evening", value: "Around 6:30 to 7:00 PM (Mar to Oct), 6:00 PM (Nov to Feb)" },
+      { label: "Dashashwamedh Ghat", value: "Every evening, soon after sunset" },
+    ],
+    links: [
+      { href: "/near-by-place/assi-ghat", label: "Assi Ghat from the hotel" },
+      { href: "/near-by-place/dashashwamedh-ghat", label: "Dashashwamedh Ghat from the hotel" },
+      { href: "/hotel-rooms-in-varanasi", label: "View rooms" },
+    ],
+    faqs: [
+      { q: "What time is the morning aarti at Assi Ghat?", a: "Around 5:00 AM from March to October and around 5:30 AM from November to February. It is part of the Subah-e-Banaras programme." },
+      { q: "What time is the evening aarti at Assi Ghat?", a: "Around 6:30 to 7:00 PM from March to October and around 6:00 PM from November to February." },
+      { q: "Is there an entry fee for the aarti at Assi Ghat?", a: "No. Entry is free." },
+      { q: "Is Assi Ghat less crowded than Dashashwamedh Ghat?", a: "Usually, yes. Dashashwamedh Ghat has the larger ceremony and the bigger crowd." },
+      { q: "How far is Assi Ghat from The Elegance?", a: "About 5 to 6 km, around 25 minutes by taxi." },
+    ],
+  },
   "best-3-star-hotels-near-kashi-vishwanath-temple-varanasi": {
     heading: "The Elegance: a 3-star hotel for your Kashi Vishwanath visit",
     intro: [

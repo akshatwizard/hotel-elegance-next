@@ -1,4 +1,5 @@
 import { API_BASE, REVALIDATE_SECONDS } from "@/lib/config";
+import { cleanHtml } from "@/lib/cleanHtml";
 import JsonLd from "@/components/JsonLd";
 import { blogPostSchema } from "@/lib/seo";
 import { buildMetadata } from "@/utils/metadata";
@@ -41,6 +42,11 @@ export default async function Page({ params }) {
     const { slug } = await params;
     const blogRes = await getBlogDetails(slug);
     if (!blogRes?.status) notFound();
+    const blog = {
+        ...blogRes.data,
+        content: cleanHtml(blogRes.data.content),
+        paragraphs: blogRes.data.paragraphs?.map((p) => ({ ...p, content: cleanHtml(p.content) })),
+    };
     return (
         <>
             <Breadcrumb
@@ -51,7 +57,7 @@ export default async function Page({ params }) {
             />
 
             <JsonLd data={blogPostSchema(blogRes.data, slug)} />
-            <BlogDetailsPage blog={blogRes.data} />
+            <BlogDetailsPage blog={blog} />
             <SeoGuide content={blogGuides[slug]} />
             <BlogStay slug={slug} />
         </>

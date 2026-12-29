@@ -8,6 +8,9 @@ export const SITE_INFO = {
   region: "Uttar Pradesh",
   postalCode: "221004",
   country: "IN",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("The Elegance Hotel, Kakarmatta, DLW Road, Varanasi 221004"),
   primaryPhone: "+918810719088",
   email: "theelegance.kashi@gmail.com",
 };
