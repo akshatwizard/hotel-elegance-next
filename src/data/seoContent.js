@@ -138,6 +138,8 @@ export const roomsGuide = {
     {
       title: "Distance from the hotel",
       list: [
+        "Banaras Railway Station: around 5 minutes",
+        "Varanasi Junction (Cant): around 20 minutes",
         "BHU main gate: about 4.5 km, around 15 minutes",
         "Sankat Mochan Temple: about 4.5 km",
         "Assi Ghat: about 5 to 6 km, around 25 minutes",
@@ -200,6 +202,10 @@ export const roomsGuide = {
       q: "How much advance is needed to book?",
       a: "50% of the tariff, paid at least three days before check-in.",
     },
+    {
+      q: "Do you have weekend, extended stay or group booking offers?",
+      a: "For Weekend, Extended Stay or Group Booking offers, please contact the Hotel Administration.",
+    },
   ],
 };
 
@@ -209,6 +215,7 @@ const commonRoomFaqs = [
   { q: "What are the check-in and check-out times?", a: "Check-in is at 12:00 PM and check-out is at 11:00 AM." },
   { q: "Can I add an extra bed?", a: "Yes. An extra bed costs ₹1,500 per night." },
   { q: "How do I book?", a: "Use the Book Now button, send an enquiry from this page, or message us on WhatsApp. To confirm, 50% of the tariff is paid at least three days before check-in." },
+  { q: "Do you have weekend, extended stay or group booking offers?", a: "For Weekend, Extended Stay or Group Booking offers, please contact the Hotel Administration." },
 ];
 const roomLinks = (self) =>
   [
@@ -370,7 +377,7 @@ export const blogGuides = {
       { href: "/contact", label: "Directions and contact" },
     ],
     faqs: [
-      { q: "Is The Elegance near Banaras Railway Station?", a: "Yes. The hotel is on DLW Road, near Banaras Railway Station." },
+      { q: "Is The Elegance near Banaras Railway Station?", a: "Yes. The hotel is on DLW Road, about 5 minutes from Banaras Railway Station and 20 minutes from Varanasi Junction (Cant)." },
       { q: "Do you offer station pickup?", a: "Yes, pickup and drop is available. Share your arrival details when you book." },
       { q: "What are the check-in and check-out times?", a: "Check-in is at 12:00 PM and check-out is at 11:00 AM." },
     ],

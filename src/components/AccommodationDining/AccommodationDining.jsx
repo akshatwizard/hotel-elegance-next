@@ -37,10 +37,9 @@ export const AccommodationDining = () => {
         {
             id: 3,
             bigImage: "/assets/dev-img/accommodation/big-img/lounge.webp",
-            logo: "/assets/dev-img/accommodation/bar-and-lounge.png",
             title: "Lounge",
             subtitle: "For Best Evenings",
-            description: "Welcome to the newest hotspot in Varanasi, the exquisite Tafri Bar & Lounge at The Elegance Hotel. Nestled within one of the city's top 10 hotels, our lounge offers an unparalleled experience for locals and visitors alike."
+            description: "Welcome to the newest hotspot in Varanasi, the exquisite Tafri Lounge at The Elegance Hotel. Nestled within one of the city's top 10 hotels, our lounge offers an unparalleled experience for locals and visitors alike."
         },
         {
             id: 4,

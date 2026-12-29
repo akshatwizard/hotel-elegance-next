@@ -145,7 +145,7 @@ export const roomsData = {
   ],
 
   pageContent: {
-    seoTitle: "Hotel near Varanasi Station",
+    seoTitle: "Hotel near Banaras Railway Station",
     title: "Best Hotel in Varanasi for Accommodation",
     breadcrumbTitle: "Accommodation",
     intro: [
@@ -185,25 +185,27 @@ export const roomsData = {
     ],
     offers: [
       {
-        title: "Weekend Discount",
-        discount: "20% OFF",
+        title: "Weekend",
+        discount: "On request",
       },
       {
         title: "Extended Stay",
-        discount: "15% OFF",
+        discount: "On request",
       },
       {
         title: "Group Booking",
-        discount: "25% OFF",
+        discount: "On request",
       },
     ],
+    offersNote:
+      "For Weekend, Extended Stay or Group Booking offers, please contact the Hotel Administration.",
     contact: {
       phone: "8810719088",
       email: "theelegance.kashi@gmail.com",
       whatsapp: "8756882728",
     },
     policies: [
-      "Check-in: 2:00 PM | Check-out: 12:00 PM",
+      "Check-in: 12:00 PM | Check-out: 11:00 AM",
       "Children under 5 stay free",
       "Credit cards accepted",
       "Late check-out available",

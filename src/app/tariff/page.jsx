@@ -45,7 +45,7 @@ export default function tariffPage() {
             title: "STANDARD ROOM",
             image: "/assets/dev-img/room/standard-room.jpg",
             doublePrice: "Rs. 5000",
-            features: ["Comfort Plus", "Garden View", "Coffee Maker"],
+            features: ["Comfort Plus", "City View", "Double Bed"],
             highlight: null
         },
 
@@ -188,6 +188,12 @@ export default function tariffPage() {
                                     </CardContainer>
                                 ))}
                             </div>
+                            <p className="mt-6! text-center text-sm">
+                                <span className="font-semibold text-black">Disclaimer:</span> Facilities and amenities vary according to the room type. Please confirm the facilities of your chosen room with the hotel at the time of booking.
+                            </p>
+                            <p className="mt-2 text-center text-sm">
+                                <span className="font-semibold text-black">Offers:</span> For Weekend, Extended Stay or Group Booking offers, please contact the Hotel Administration.
+                            </p>
                         </div>
                     </div>
 

@@ -144,7 +144,7 @@ export default function RoomDetailPage() {
                                     <div className="flex items-center gap-4 text-gray-600">
                                         <span className="flex items-center gap-2">
                                             <MapPin className="w-5 h-5 text-[#aa833f]" />
-                                            5 min from Varanasi Junction
+                                            5 min from Banaras Railway Station
                                         </span>
                                         <span className="flex items-center gap-2">
                                             <Heart className="w-5 h-5 text-[#aa833f]" />
@@ -396,7 +396,7 @@ export default function RoomDetailPage() {
                                             </div>
                                             <div>
                                                 <h6 className="font-semibold mb-1">Best Location</h6>
-                                                <p className="text-sm text-gray-600">5 minutes from Railway Station</p>
+                                                <p className="text-sm text-gray-600">5 minutes from Banaras Railway Station, 20 minutes from Varanasi Junction</p>
                                             </div>
                                         </div>
                                         <div className="flex items-start gap-4 p-4 bg-blue-50 rounded-xl">
@@ -404,8 +404,8 @@ export default function RoomDetailPage() {
                                                 <Calendar className="w-5 h-5 text-blue-500" />
                                             </div>
                                             <div>
-                                                <h6 className="font-semibold mb-1">Flexible Booking</h6>
-                                                <p className="text-sm text-gray-600">Free cancellation up to 24 hours</p>
+                                                <h6 className="font-semibold mb-1">Booking Policy</h6>
+                                                <p className="text-sm text-gray-600">50% advance, at least three days before check-in</p>
                                             </div>
                                         </div>
                                         <div className="flex items-start gap-4 p-4 bg-green-50 rounded-xl">
@@ -417,6 +417,9 @@ export default function RoomDetailPage() {
                                                 <p className="text-sm text-gray-600">24/7 security & surveillance</p>
                                             </div>
                                         </div>
+                                        <p className="text-sm text-gray-600">
+                                            {roomsData.pageContent.offersNote}
+                                        </p>
                                     </div>
                                 </div>
 

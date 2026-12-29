@@ -239,6 +239,9 @@ export default function RoomsListPage() {
                                                 </div>
                                             ))}
                                         </div>
+                                        <p className="mt-4! mb-4! text-sm text-gray-700">
+                                            {roomsData.pageContent.offersNote}
+                                        </p>
                                         <button
                                             onClick={() => setIsOfferOpen(true)}
                                             className="w-full mt-6 bg-gradient-to-r from-[#aa833f] to-[#aa833f] text-white py-3 rounded font-semibold hover:from-gray-800 hover:to-gray-700 transition-all duration-300 shadow-lg"

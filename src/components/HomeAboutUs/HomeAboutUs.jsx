@@ -59,7 +59,7 @@ export const HomeAboutUs = () => {
                   Discover the essence of elegance and luxury at Hotel Elegance in
                   Varanasi, where every stay is a blend of comfort, convenience, and
                   unparalleled hospitality. Situated just 6 kilometers from the
-                  heart of Varanasi, and 1 kilometer from Varanasi Station, our 
+                  heart of Varanasi, and 1 kilometer from Banaras Railway Station, our 
                   <strong>Hotel in Varanasi</strong> offers a harmonious retreat for
                   both leisure and business travelers. Whether you're seeking{" "}
                   <strong>the best hotel in Varanasi</strong>, a charming hotel in
