@@ -18,9 +18,8 @@ const SECTION_NAMES = {
 
 export const HOTEL_ID = `${SITE_URL}/#hotel`;
 
-// Details are taken from the site's own footer/contact page. Do not add
-// ratings, star class, coordinates or price range here until they are
-// confirmed against the Google Business Profile.
+// Details are taken from the site's own pages and the hotel's Google Business
+// Profile. Do not add review ratings here.
 const POSTAL_ADDRESS = {
   "@type": "PostalAddress",
   streetAddress: `${SITE_INFO.streetLine1} ${SITE_INFO.streetLine2}`.replace(/,\s*$/, ""),
@@ -29,6 +28,21 @@ const POSTAL_ADDRESS = {
   postalCode: SITE_INFO.postalCode,
   addressCountry: SITE_INFO.country,
 };
+
+const GEO = {
+  "@type": "GeoCoordinates",
+  latitude: SITE_INFO.latitude,
+  longitude: SITE_INFO.longitude,
+};
+
+const EVERY_DAY = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+const dailyHours = (opens, closes) => ({
+  "@type": "OpeningHoursSpecification",
+  dayOfWeek: EVERY_DAY,
+  opens,
+  closes,
+});
 
 // All of these are listed on the Facilities page.
 const AMENITIES = [
@@ -61,6 +75,15 @@ export function hotelSchema() {
     email: SITE_INFO.email,
     address: POSTAL_ADDRESS,
     hasMap: SITE_INFO.mapUrl,
+    geo: GEO,
+    // Lowest and highest room price on the Tariff page.
+    priceRange: "₹5,000 - ₹7,500",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE_INFO.primaryPhone,
+      contactType: "reservations",
+      hoursAvailable: dailyHours("00:00", "23:59"),
+    },
     checkinTime: "12:00",
     checkoutTime: "11:00",
     numberOfRooms: 27,
@@ -90,12 +113,13 @@ function venueSchema({ type, path, name, image, description, ...rest }) {
     telephone: SITE_INFO.primaryPhone,
     address: POSTAL_ADDRESS,
     hasMap: SITE_INFO.mapUrl,
+    geo: GEO,
     containedInPlace: { "@type": "Hotel", "@id": HOTEL_ID, name: SITE_NAME, url: SITE_URL },
     ...rest,
   };
 }
 
-// Opening hours and price range are left out until the hotel confirms them.
+// Hours confirmed by the hotel (Dec 2026). Meal prices are not to be shown.
 export function restaurantSchema() {
   return venueSchema({
     type: "Restaurant",
@@ -104,6 +128,7 @@ export function restaurantSchema() {
     image: "/assets/dev-img/restaurant/A-Haven-for-Indian-Cuisine-Lovers.webp",
     description: "Multi-cuisine family restaurant at The Elegance Hotel, Varanasi.",
     servesCuisine: ["Indian", "Mughlai", "Chinese", "Continental"],
+    openingHoursSpecification: dailyHours("07:30", "22:30"),
   });
 }
 
@@ -114,7 +139,8 @@ export function loungeSchema() {
     path: "/best-lounge-varansasi-tafri-elegance",
     name: "Tafri Lounge",
     image: "/assets/dev-img/bread-banner/Taffri.webp",
-    description: "Lounge at The Elegance Hotel, Varanasi, serving mocktails and non-alcoholic drinks.",
+    description: "Rooftop lounge at The Elegance Hotel, Varanasi, serving mocktails and non-alcoholic drinks, with live music every evening.",
+    openingHoursSpecification: dailyHours("18:00", "23:00"),
   });
 }
 

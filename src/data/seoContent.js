@@ -128,7 +128,7 @@ export const roomsGuide = {
         "Free Wi-Fi and fully air-conditioned rooms",
         "Smart TV, kettle, hair dryer and safety locker in the room",
         "Lift and 24-hour power backup",
-        "24x7 dining and a rooftop restaurant",
+        "24x7 dining, Urban Chaupal restaurant and the rooftop Tafri Lounge",
         "Pickup and drop service",
         "Laundry and on-demand ironing",
         "Doctor on call and guides on request",
@@ -210,14 +210,15 @@ export const roomsGuide = {
 };
 
 // ---- Restaurant, lounge and contact pages --------------------------------
-// Opening hours, menu prices and Tafri's timings are deliberately NOT shown:
-// the hotel has not confirmed them.
+// Hours, live music times and phone hours confirmed by the hotel (Dec 2026).
+// Meal prices are deliberately NOT shown, at the hotel's request.
 export const restaurantGuide = {
   heading: "Urban Chaupal: Multi-Cuisine Family Restaurant on DLW Road, Varanasi",
   intro: [
     "Urban Chaupal is the restaurant at The Elegance, a 3-star boutique hotel on DLW Road near Banaras Railway Station and close to BLW. The menu covers Indian, Mughlai, Chinese and Continental food, so a family with different tastes can eat at one table.",
   ],
   facts: [
+    { label: "Open", value: "Every day, 7:30 AM to 10:30 PM" },
     { label: "Cuisines", value: "Indian, Mughlai, Chinese, Continental" },
     { label: "Food", value: "Vegetarian and non-vegetarian" },
     { label: "Location", value: "The Elegance Hotel, DLW Road, Kakarmatta" },
@@ -259,6 +260,10 @@ export const restaurantGuide = {
   ],
   faqs: [
     {
+      q: "What are the opening hours of Urban Chaupal?",
+      a: "Urban Chaupal is open every day from 7:30 AM to 10:30 PM.",
+    },
+    {
       q: "Does Urban Chaupal serve vegetarian food?",
       a: "Yes. The menu has vegetarian and non-vegetarian dishes across Indian, Mughlai, Chinese and Continental cuisines.",
     },
@@ -286,11 +291,13 @@ export const restaurantGuide = {
 };
 
 export const loungeGuide = {
-  heading: "Tafri Lounge: an Alcohol-Free Lounge near BHU, Varanasi",
+  heading: "Tafri: an Alcohol-Free Rooftop Lounge near BHU, Varanasi",
   intro: [
-    "Tafri is the lounge at The Elegance on DLW Road, near Banaras Railway Station and about 15 minutes from BHU. It serves mocktails and other non-alcoholic drinks, with music, and guests of all ages are welcome. It is a comfortable place to meet friends or take the family out in the evening.",
+    "Tafri is the rooftop lounge at The Elegance on DLW Road, near Banaras Railway Station and about 15 minutes from BHU. It serves mocktails and other non-alcoholic drinks, with live music every evening, and guests of all ages are welcome. It is a comfortable place to meet friends or take the family out in the evening.",
   ],
   facts: [
+    { label: "Open", value: "Every day, 6:00 PM to 11:00 PM" },
+    { label: "Live music", value: "Every day, 8:30 PM to 10:30 PM" },
     { label: "Drinks", value: "Mocktails and non-alcoholic drinks" },
     { label: "Alcohol", value: "Not served" },
     { label: "Suitable for", value: "Friends, couples and families" },
@@ -303,7 +310,7 @@ export const loungeGuide = {
       title: "What to expect",
       list: [
         "Signature and classic mocktails, or one made to your taste",
-        "Music that ranges from soft melodies to lively beats",
+        "Live music from soft melodies to lively beats, every day from 8:30 PM to 10:30 PM",
         "A relaxed setting for birthdays and small get-togethers",
         "Urban Chaupal, our multi-cuisine restaurant, in the same hotel",
       ],
@@ -323,6 +330,18 @@ export const loungeGuide = {
     { href: "/contact", label: "Directions and contact" },
   ],
   faqs: [
+    {
+      q: "What time does Tafri Lounge open?",
+      a: "Tafri is open every day from 6:00 PM to 11:00 PM.",
+    },
+    {
+      q: "Is there live music at Tafri?",
+      a: "Yes. There is live music every day from 8:30 PM to 10:30 PM.",
+    },
+    {
+      q: "Is Tafri a rooftop lounge?",
+      a: "Yes. Tafri is on the rooftop of The Elegance Hotel, DLW Road.",
+    },
     {
       q: "Does Tafri Lounge serve alcohol?",
       a: "No. Tafri serves mocktails and other non-alcoholic drinks only.",
@@ -381,6 +400,10 @@ export const contactGuide = {
     { href: "/near-by-place", label: "Places near the hotel" },
   ],
   faqs: [
+    {
+      q: "When can I call the hotel?",
+      a: "Any time. We answer phone enquiries 24 hours a day, every day, on +91 88107 19088.",
+    },
     {
       q: "Which railway station is closest to The Elegance?",
       a: "Banaras Railway Station, about 5 minutes away. Varanasi Junction (Cant) is around 20 minutes away.",
