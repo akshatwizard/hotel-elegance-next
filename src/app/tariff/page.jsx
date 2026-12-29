@@ -5,7 +5,7 @@ import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
 import { CardBody, CardContainer, CardItem } from '@/components/ui/3d-card';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
-import EnquiryModal from '@/components/EnquiryModal/EnquiryModal'; 
+import RoomBookingModal from '@/components/Booking/RoomBookingModal';
 export default function tariffPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [title, setTitle] = useState("");
@@ -350,9 +350,9 @@ export default function tariffPage() {
 
                 </div>
             </section>
-            <EnquiryModal 
-                isOpen={isModalOpen} 
-                title = {title}
+            <RoomBookingModal
+                isOpen={isModalOpen}
+                room={title}
                 onClose={() => setIsModalOpen(false)} 
             />
         </>

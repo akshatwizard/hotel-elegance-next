@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { API_BASE } from "@/lib/config";
 import { SITE_URL } from "@/utils/metadata";
+import { ROOM_TYPES } from "@/lib/rooms";
 
 // Server-side gate in front of the backend's enquiry endpoints.
 // Blocks the cheap bots (honeypot, instant submits, link spam, floods) and
@@ -9,12 +10,11 @@ import { SITE_URL } from "@/utils/metadata";
 export const dynamic = "force-dynamic";
 
 const MIN_FILL_MS = 2500;           // humans need longer than this to fill a form
-const MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const WINDOW_MS = 10 * 60 * 1000;   // rate-limit window
 const MAX_PER_WINDOW = 5;           // submissions per IP per window
 const hits = new Map();             // ip -> timestamps (per server process)
 
-const ENDPOINT = { enquiry: "enquiry", "home-enquiry": "home-enquiry" };
+const ENDPOINT = { enquiry: "enquiry", "home-enquiry": "home-enquiry", "room-booking": "home-enquiry" };
 const OK = { status: true, message: "Thank you! We will contact you soon." };
 
 function rateLimited(ip) {
@@ -65,6 +65,16 @@ function sourcePage(request) {
   }
 }
 
+// The backend has no room field, so the room travels in the page label, which is
+// shown in the notification email and saved with the enquiry. The backend drops
+// the label when page_url is missing, so always send one.
+function roomSource(room, source) {
+  return {
+    page_label: `${room} booking${source.page_label ? ` - ${source.page_label}` : ""}`.slice(0, 100),
+    page_url: source.page_url || `${SITE_URL}/hotel-rooms-in-varanasi`,
+  };
+}
+
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const linkCount = (s) => (s.match(/https?:\/\/|www\./gi) || []).length;
 
@@ -87,14 +97,15 @@ function validate(kind, body) {
     clean = {
       arrival: str(body.arrival, 10),
       departure: str(body.departure, 10),
-      adult: Number(body.adult) || 1,
+      adult: Number(body.adult),
       phone: str(body.phone, 15),
     };
     if (!/^[0-9]{8,15}$/.test(clean.phone)) errors.phone = ["Please enter a valid phone number (8-15 digits)"];
     const a = Date.parse(clean.arrival);
     const d = Date.parse(clean.departure);
     if (Number.isNaN(a) || Number.isNaN(d) || d <= a) errors.departure = ["Departure date must be after arrival date"];
-    if (clean.adult < 1 || clean.adult > 20) errors.adult = ["Please choose number of adults"];
+    if (!Number.isInteger(clean.adult) || clean.adult < 1 || clean.adult > 20) errors.adult = ["Please select the number of guests"];
+    if (kind === "room-booking" && !ROOM_TYPES.includes(body.room)) errors.room = ["Please select a room"];
   }
   return { errors, clean };
 }
@@ -114,10 +125,19 @@ export async function POST(request) {
   if (!ENDPOINT[kind]) return NextResponse.json({ status: false, message: "Invalid request." }, { status: 400 });
 
   // Bots: pretend it worked so they do not retry or adapt.
-  const age = Date.now() - Number(body._t || 0);
-  const tooFast = !(age >= MIN_FILL_MS && age <= MAX_AGE_MS);
   const honeypot = typeof body.website === "string" && body.website.trim() !== "";
-  if (honeypot || tooFast) return NextResponse.json(OK);
+  if (honeypot) return NextResponse.json(OK);
+
+  // _age is how long the form was open, measured on the visitor's device. There
+  // is no upper limit, and a failure is reported so a real guest can resend.
+  // Pages opened before this change send _t (a clock time) instead: accept those.
+  const timed = Number.isFinite(body._age) ? body._age >= MIN_FILL_MS : Number.isFinite(body._t);
+  if (!timed) {
+    return NextResponse.json(
+      { status: false, message: "Please wait a few seconds and press Send again." },
+      { status: 400 }
+    );
+  }
 
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   if (rateLimited(ip)) {
@@ -128,7 +148,12 @@ export async function POST(request) {
   }
 
   const { errors, clean } = validate(kind, body);
-  if (Object.keys(errors).length) return NextResponse.json({ status: false, errors }, { status: 422 });
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ status: false, message: Object.values(errors)[0][0], errors }, { status: 422 });
+  }
+
+  const source = sourcePage(request);
+  const context = kind === "room-booking" ? roomSource(body.room, source) : source;
 
   const text = [clean.name, clean.subject, clean.message].filter(Boolean).join(" ");
   if (kind === "enquiry" && linkCount(text) > 2) return NextResponse.json(OK);
@@ -137,7 +162,7 @@ export async function POST(request) {
     const upstream = await fetch(`${API_BASE}/${ENDPOINT[kind]}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json", "X-Client-IP": ip },
-      body: JSON.stringify({ ...clean, ...sourcePage(request) }),
+      body: JSON.stringify({ ...clean, ...context }),
       signal: AbortSignal.timeout(10_000),
     });
     const data = await upstream.json().catch(() => ({ status: upstream.ok }));

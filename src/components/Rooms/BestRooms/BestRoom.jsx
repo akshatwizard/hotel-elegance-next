@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { imageTosvg } from '@/utils/imageToSvg';
-import EnquiryModal from '@/components/EnquiryModal/EnquiryModal';  
+import RoomBookingModal from '@/components/Booking/RoomBookingModal';
 export const BestRoom = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [title, setTitle] = useState("");
@@ -149,9 +149,9 @@ export const BestRoom = () => {
                 </div>
             </div>
         </section>
-            <EnquiryModal 
-                isOpen={isModalOpen} 
-                title = {title}
+            <RoomBookingModal
+                isOpen={isModalOpen}
+                room={title}
                 onClose={() => setIsModalOpen(false)} 
             />
         </>

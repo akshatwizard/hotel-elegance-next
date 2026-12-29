@@ -6,7 +6,7 @@ import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 
-import EnquiryModal from '@/components/EnquiryModal/EnquiryModal';
+import RoomBookingModal from '@/components/Booking/RoomBookingModal';
 import {
     Carousel,
     CarouselContent,
@@ -498,11 +498,9 @@ export default function RoomDetailPage() {
                 </div>
             )}
 
-            <EnquiryModal
+            <RoomBookingModal
                 isOpen={isModalOpen}
-                title={room.title}
-                price={room.price}
-                roomType={room.subtitle}
+                room={room.title}
                 onClose={() => setIsModalOpen(false)}
             />
         </>

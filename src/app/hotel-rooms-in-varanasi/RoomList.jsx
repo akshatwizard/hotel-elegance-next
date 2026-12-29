@@ -5,6 +5,7 @@ import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 import EnquiryModal from '@/components/EnquiryModal/EnquiryModal';
+import RoomBookingModal from '@/components/Booking/RoomBookingModal';
 import Link from 'next/link';
 import {
     Bed,
@@ -39,12 +40,8 @@ export const metadata = {
     description: 'Looking for comfortable hotel rooms in Varanasi? Enjoy modern amenities, peaceful stays, and great value at The Elegance. Book your stay today.',
 }
 export default function RoomsListPage() {
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedRoom, setSelectedRoom] = useState({
-        title: "",
-        price: 0,
-        type: ""
-    });
+    const [bookingRoom, setBookingRoom] = useState(null);
+    const [isOfferOpen, setIsOfferOpen] = useState(false);
 
     useEffect(() => {
         AOS.init({
@@ -62,15 +59,6 @@ export default function RoomsListPage() {
             }
         }
     }, []);
-
-    const handleBookNow = (room) => {
-        setSelectedRoom({
-            title: room.title,
-            price: room.price,
-            type: room.subtitle
-        });
-        setIsModalOpen(true);
-    };
 
     return (
         <>
@@ -182,7 +170,7 @@ export default function RoomsListPage() {
                                     </div>
                                     <div className="flex gap-3">
                                         <button
-                                            onClick={() => handleBookNow(room)}
+                                            onClick={() => setBookingRoom(room.title)}
                                             className="flex-1 bg-gradient-to-tr from-[#aa833f] to-[#aa833f] text-white py-3 px-6 rounded font-semibold hover:from-[#410f06] hover:to-[#410f06] transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl"
                                         >
                                             Book Now
@@ -252,14 +240,7 @@ export default function RoomsListPage() {
                                             ))}
                                         </div>
                                         <button
-                                            onClick={() => {
-                                                setSelectedRoom({
-                                                    title: "Special Offer",
-                                                    price: 0,
-                                                    type: "Package"
-                                                });
-                                                setIsModalOpen(true);
-                                            }}
+                                            onClick={() => setIsOfferOpen(true)}
                                             className="w-full mt-6 bg-gradient-to-r from-[#aa833f] to-[#aa833f] text-white py-3 rounded font-semibold hover:from-gray-800 hover:to-gray-700 transition-all duration-300 shadow-lg"
                                         >
                                             Enquire Now
@@ -272,11 +253,14 @@ export default function RoomsListPage() {
                 </div>
             </section>
             <EnquiryModal
-                isOpen={isModalOpen}
-                title={selectedRoom.title}
-                price={selectedRoom.price}
-                roomType={selectedRoom.type}
-                onClose={() => setIsModalOpen(false)}
+                isOpen={isOfferOpen}
+                title="Special Offer"
+                onClose={() => setIsOfferOpen(false)}
+            />
+            <RoomBookingModal
+                isOpen={bookingRoom !== null}
+                room={bookingRoom}
+                onClose={() => setBookingRoom(null)}
             />
         </>
     );
