@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { imageTosvg } from '@/utils/imageToSvg';
 import EnquiryModal from '../EnquiryModal/EnquiryModal';
+import RoomBookingModal from '../Booking/RoomBookingModal';
+import { matchRoomType } from '@/lib/rooms';
 
 import {
     Carousel,
@@ -172,8 +174,14 @@ export const AccommodationDining = () => {
                     </div>
                 </div>
             </section>
+            {/* The Suites slide books a room; the others are general enquiries */}
+            <RoomBookingModal
+                isOpen={isModalOpen && Boolean(matchRoomType(title))}
+                room={title}
+                onClose={() => setIsModalOpen(false)}
+            />
             <EnquiryModal
-                isOpen={isModalOpen}
+                isOpen={isModalOpen && !matchRoomType(title)}
                 title={title}
                 onClose={() => setIsModalOpen(false)}
             />

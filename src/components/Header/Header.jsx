@@ -3,6 +3,9 @@ import Link from 'next/link';
 import React, { useState, useEffect, useRef } from 'react';
 import EnquiryModal from '../EnquiryModal/EnquiryModal';
 import { usePathname } from 'next/navigation';
+import { SITE_INFO } from '@/lib/siteInfo';
+
+const BOOKING_ENGINE_URL = "https://bookingengine.maximojo.com/?hid=IN-4db8055e-366f-42ed-aa53-7b7673c16629";
 
 export const Header = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -142,6 +145,24 @@ export const Header = () => {
                                 <Link href="/" className="rx-header-btn">
                                     <img src="/assets/dev-img/logo/logo-bg.jpg" alt="The Elegance Hotel Varanasi logo" />
                                 </Link>
+                                {/* Phones and tablets: the desktop Book Now is hidden below 992px */}
+                                <div className="flex min-[992px]:hidden items-start gap-2 ml-auto mr-2 mt-[7px]">
+                                    <a
+                                        href={`tel:${SITE_INFO.primaryPhone}`}
+                                        aria-label="Call the hotel"
+                                        className="inline-flex items-center justify-center h-[35px] w-[35px] rounded border border-[#9a5e2a] bg-white text-[#410f06]!"
+                                    >
+                                        <i className="ri-phone-fill text-xl leading-none" />
+                                    </a>
+                                    <a
+                                        href={BOOKING_ENGINE_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center h-[35px] px-3 rounded border border-[#9a5e2a] bg-[#9a5e2a] text-white! text-sm font-semibold whitespace-nowrap"
+                                    >
+                                        Book Now
+                                    </a>
+                                </div>
                                 <button
                                     className="navbar-toggler shadow-none rx-toggle-menu"
                                     type="button"
@@ -202,7 +223,7 @@ export const Header = () => {
                                         </a> */}
                                         <a
                                             className="rx-btn-one rounded cursor-pointer"
-                                            href="https://bookingengine.maximojo.com/?hid=IN-4db8055e-366f-42ed-aa53-7b7673c16629" target="_blank" rel="noopener noreferrer"
+                                            href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer"
                                         >
                                             Book Now
                                         </a>
