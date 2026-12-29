@@ -50,7 +50,7 @@ export function NeatByPlaceListPage({ initialNearByPlace }) {
                                             />
                                         </div>
                                         <div className="spa-contact p-4">
-                                            <h4 className="text-lg font-bold mb-2">{place.title}</h4>
+                                            <h2 className="text-lg font-bold mb-2">{place.title}</h2>
                                             <p className="text-gray-600 text-sm">{place.short_desc}</p>
                                         </div>
                                     </Link>

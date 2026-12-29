@@ -48,7 +48,7 @@ export default function SeoGuide({ content }) {
             {links.map((l, i) => (
               <span key={l.href}>
                 {i > 0 && " · "}
-                <Link href={l.href} className="text-[#9a5e2a] underline">
+                <Link href={l.href} className="text-[#9a5e2a]! underline!">
                   {l.label}
                 </Link>
               </span>

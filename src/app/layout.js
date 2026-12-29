@@ -45,7 +45,7 @@ import ConversionTracker from "@/components/Analytics/ConversionTracker";
             <link rel="stylesheet" href="assets/css/vendor/owl.carousel.min.css" />
             <link rel="stylesheet" href="assets/css/vendor/swiper-bundle.min.css" /> */}
             {/* Main Style */}
-            <link rel="stylesheet" href="/assets/css/style.css?v=4.3.2.0" />        
+            <link rel="stylesheet" href="/assets/css/style.css?v=4.3.3.0" />        
           </head>
           <body>
             <div className="page-wraper">

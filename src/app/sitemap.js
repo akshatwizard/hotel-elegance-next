@@ -1,5 +1,10 @@
 import { API_BASE, REVALIDATE_SECONDS } from "@/lib/config";
 import { getAllBlogs } from "@/lib/blogs";
+import { blogLastModified, toDate } from "@/lib/dates";
+
+// lastModified is given only where the content backend knows the real date.
+// Google ignores the whole field on a site where the dates are not accurate,
+// so pages without a known date leave it out.
 export const dynamic = 'force-static';
 export const revalidate = 3600; 
 
@@ -8,67 +13,56 @@ export default async function sitemap() {
   const staticPages = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1,
     },
     {
       url: `${baseUrl}/hotel-rooms-in-varanasi`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/budget-restaurant-varanasi`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/best-banquet-budget-varanasi`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/best-lounge-varansasi-tafri-elegance`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/facilities`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/gallery`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/tariff`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/near-by-place`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -76,19 +70,16 @@ export default async function sitemap() {
   const roomPages = [
     {
       url: `${baseUrl}/hotel-rooms-in-varanasi/suite-room`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/hotel-rooms-in-varanasi/premium-room`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/hotel-rooms-in-varanasi/standard-room`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
     },
@@ -107,17 +98,24 @@ export default async function sitemap() {
         : [];
       nearByPlaces = nearByPlacesData.map((place) => ({
         url: `${baseUrl}/near-by-place/${place.slug}`,
-        lastModified: new Date(Date.now()),
+        lastModified: toDate(place.updated_at),
         changeFrequency: "weekly",
         priority: 0.7,
       }));
     }
     const blogPages = blogData.map((blog) => ({
       url: `${baseUrl}/blog/${blog.slug}`,
-      lastModified: new Date(Date.now()),
+      lastModified: blogLastModified(blog),
       changeFrequency: "weekly",
       priority: 0.6,
     }));
+    // The Blog page changes when a post is added or edited.
+    const newestPost = blogPages
+      .map((page) => page.lastModified)
+      .filter(Boolean)
+      .sort((a, b) => b - a)[0];
+    const blogIndex = staticPages.find((page) => page.url === `${baseUrl}/blog`);
+    if (newestPost) blogIndex.lastModified = newestPost;
     return [...staticPages, ...roomPages, ...nearByPlaces, ...blogPages];
 
   } catch (error) {

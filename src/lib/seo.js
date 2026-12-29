@@ -1,5 +1,6 @@
 import { SITE_INFO } from "@/lib/siteInfo";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/utils/metadata";
+import { blogLastModified, toDate } from "@/lib/dates";
 
 // Names shown in breadcrumbs for top-level sections.
 const SECTION_NAMES = {
@@ -20,6 +21,31 @@ export const HOTEL_ID = `${SITE_URL}/#hotel`;
 // Details are taken from the site's own footer/contact page. Do not add
 // ratings, star class, coordinates or price range here until they are
 // confirmed against the Google Business Profile.
+const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: `${SITE_INFO.streetLine1} ${SITE_INFO.streetLine2}`.replace(/,\s*$/, ""),
+  addressLocality: SITE_INFO.city,
+  addressRegion: SITE_INFO.region,
+  postalCode: SITE_INFO.postalCode,
+  addressCountry: SITE_INFO.country,
+};
+
+// All of these are listed on the Facilities page.
+const AMENITIES = [
+  "Free Wi-Fi",
+  "Air conditioning",
+  "Breakfast included",
+  "Restaurant",
+  "Parking",
+  "Lift",
+  "24-hour power backup",
+  "Pickup and drop service",
+  "Laundry",
+  "Doctor on call",
+  "Smart TV",
+  "Safety locker",
+];
+
 export function hotelSchema() {
   return {
     "@context": "https://schema.org",
@@ -33,20 +59,75 @@ export function hotelSchema() {
     starRating: { "@type": "Rating", ratingValue: "3" },
     telephone: SITE_INFO.primaryPhone,
     email: SITE_INFO.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${SITE_INFO.streetLine1} ${SITE_INFO.streetLine2}`.replace(/,\s+/g, ", "),
-      addressLocality: SITE_INFO.city,
-      addressRegion: SITE_INFO.region,
-      postalCode: SITE_INFO.postalCode,
-      addressCountry: SITE_INFO.country,
-    },
+    address: POSTAL_ADDRESS,
+    hasMap: SITE_INFO.mapUrl,
+    checkinTime: "12:00",
+    checkoutTime: "11:00",
+    numberOfRooms: 27,
+    amenityFeature: AMENITIES.map((name) => ({
+      "@type": "LocationFeatureSpecification",
+      name,
+      value: true,
+    })),
     sameAs: [
       "https://www.facebook.com/theelegancehotel/",
       "https://www.instagram.com/theelegancehotel/",
       "https://www.tripadvisor.in/Hotel_Review-g297685-d23708537-Reviews-The_Elegance_Hotel-Varanasi_Varanasi_District_Uttar_Pradesh.html",
     ],
   };
+}
+
+// A venue inside the hotel (restaurant, lounge, banquet hall).
+function venueSchema({ type, path, name, image, description, ...rest }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${SITE_URL}${path}#${name.toLowerCase().replace(/[^a-z]+/g, "-")}`,
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    image: `${SITE_URL}${image}`,
+    telephone: SITE_INFO.primaryPhone,
+    address: POSTAL_ADDRESS,
+    hasMap: SITE_INFO.mapUrl,
+    containedInPlace: { "@type": "Hotel", "@id": HOTEL_ID, name: SITE_NAME, url: SITE_URL },
+    ...rest,
+  };
+}
+
+// Opening hours and price range are left out until the hotel confirms them.
+export function restaurantSchema() {
+  return venueSchema({
+    type: "Restaurant",
+    path: "/budget-restaurant-varanasi",
+    name: "Urban Chaupal",
+    image: "/assets/dev-img/restaurant/A-Haven-for-Indian-Cuisine-Lovers.webp",
+    description: "Multi-cuisine family restaurant at The Elegance Hotel, Varanasi.",
+    servesCuisine: ["Indian", "Mughlai", "Chinese", "Continental"],
+  });
+}
+
+// No alcohol is served, so this is never marked up as a bar.
+export function loungeSchema() {
+  return venueSchema({
+    type: "FoodEstablishment",
+    path: "/best-lounge-varansasi-tafri-elegance",
+    name: "Tafri Lounge",
+    image: "/assets/dev-img/bread-banner/Taffri.webp",
+    description: "Lounge at The Elegance Hotel, Varanasi, serving mocktails and non-alcoholic drinks.",
+  });
+}
+
+export function banquetSchemas() {
+  return ["Onex Banquet", "Sapphire Banquet"].map((name) =>
+    venueSchema({
+      type: "EventVenue",
+      path: "/best-banquet-budget-varanasi",
+      name,
+      image: "/assets/dev-img/bread-banner/Banquet.webp",
+      description: `${name} is an indoor, air-conditioned banquet hall at The Elegance Hotel, Varanasi.`,
+    })
+  );
 }
 
 export function breadcrumbSchema(pathname, title) {
@@ -106,8 +187,8 @@ export function blogPostSchema(blog, slug) {
     description: blog.meta_description || blog.short_desc,
     image: blog.featured_image ? [blog.featured_image] : undefined,
     mainEntityOfPage: url,
-    datePublished: blog.published_at || blog.created_at || undefined,
-    dateModified: blog.updated_at || blog.published_at || blog.created_at || undefined,
+    datePublished: toDate(blog.created_at)?.toISOString(),
+    dateModified: blogLastModified(blog)?.toISOString(),
     author: { "@type": "Organization", name: SITE_NAME },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };

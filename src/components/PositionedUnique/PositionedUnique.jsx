@@ -31,11 +31,11 @@ export const PositionedUnique = () => {
                         data-aos-duration="1000"
                     >
                         <div className="rx-banner rx-banner-effects">
-                            <h4>
+                            <h2 className="as-h4">
                                 Positioned at the unique and
                                 <br />
                                 sought-after <span> Downtown Varanasi</span>
-                            </h4>
+                            </h2>
                         </div>
                     </div>
                     <div

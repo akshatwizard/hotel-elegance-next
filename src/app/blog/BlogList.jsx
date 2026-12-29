@@ -27,7 +27,7 @@ export default function BlogList({ initialBlogData }) {
                                 </div>
 
                                 <div className="spa-contact">
-                                    <h4>{blog.title}</h4>
+                                    <h2>{blog.title}</h2>
                                     <p className="mb-1 line-clamp-3">
                                         {blog.short_desc}
                                     </p>                                    

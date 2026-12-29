@@ -7,6 +7,8 @@ import AssociatedBanquetHall from './AssociatedBanquetHall';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 import SeoGuide from '@/components/SeoGuide/SeoGuide';
 import { banquetGuide } from '@/data/seoContent';
+import JsonLd from '@/components/JsonLd';
+import { banquetSchemas } from '@/lib/seo';
 async function getOnexBanquetData() {
     try {
         const res = await fetch(
@@ -58,6 +60,7 @@ export default async function BanquetsPage() {
     ]);  
     return (
         <>
+            <JsonLd data={banquetSchemas()} />
             <Breadcrumb 
                 title="Banquets" heading="Banquet Halls in Varanasi near BHU & DLW" 
                 backgroundImage="/assets/dev-img/bread-banner/Banquet.webp"

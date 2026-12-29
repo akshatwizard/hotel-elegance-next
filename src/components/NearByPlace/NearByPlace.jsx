@@ -54,7 +54,7 @@ export const NearByPlace = ({ initialNearByPlace = [] }) => {
                                         />
                                     </div>
                                     <div className="spa-contact p-4">
-                                        <h4 className="text-lg font-bold mb-2">{place.title}</h4>
+                                        <h3 className="text-lg font-bold mb-2">{place.title}</h3>
                                         <p className="text-gray-600 text-sm">{place.short_desc}</p>
                                     </div>
                                 </Link>

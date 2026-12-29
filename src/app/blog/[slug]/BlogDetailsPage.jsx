@@ -43,9 +43,9 @@ export default function BlogDetailsPage({ blog }) {
                                 )}
                                 <div className="blog-details-contact blog-single">
                                     <div className="blog_details mb-3 ttr-post-text blog-post-data">
-                                        <h2 className="mt-2 mb-2">
+                                        <p className="post-title mt-2 mb-2">
                                             {blog.title}
-                                        </h2>
+                                        </p>
                                         {blog.short_desc && (
                                             <p className="lead">
                                                 {blog.short_desc}

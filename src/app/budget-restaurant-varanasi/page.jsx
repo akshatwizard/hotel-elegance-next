@@ -1,4 +1,8 @@
 import RestaurantPage from "./RestaurantPage";
+import JsonLd from "@/components/JsonLd";
+import SeoGuide from "@/components/SeoGuide/SeoGuide";
+import { restaurantGuide } from "@/data/seoContent";
+import { restaurantSchema } from "@/lib/seo";
 import { buildMetadata } from "@/utils/metadata";
 export const metadata = buildMetadata({
   title: "Budget Family Restaurant in Varanasi",
@@ -7,5 +11,11 @@ export const metadata = buildMetadata({
   path: "/budget-restaurant-varanasi",
 });
 export default function Page() {
-  return <RestaurantPage />;
+  return (
+    <>
+      <JsonLd data={restaurantSchema()} />
+      <RestaurantPage />
+      <SeoGuide content={restaurantGuide} />
+    </>
+  );
 }

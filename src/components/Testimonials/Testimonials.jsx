@@ -68,13 +68,13 @@ export const Testimonials = ({ initialTestimonials = [] }) => {
                                 </a>
                                 <RightShapeSVG/>
                             </p>
-                            <h4
-                                className="text-white"
+                            <h2
+                                className="as-h4 text-white"
                                 style={{
                                     WebkitTextFillColor: "unset",
                                     backgroundImage: "none",
                                 }}>Our Happy Guests Say
-                            </h4>
+                            </h2>
                         </div>
                     </div>
                     <div
