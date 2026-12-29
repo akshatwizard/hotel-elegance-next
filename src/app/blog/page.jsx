@@ -1,5 +1,5 @@
 import { buildMetadata } from "@/utils/metadata";
-import { API_BASE, REVALIDATE_SECONDS } from "@/lib/config";
+import { getAllBlogs } from "@/lib/blogs";
 import { Suspense } from "react";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import BlogList from "./BlogList";
@@ -7,24 +7,7 @@ import BlogSkeleton from "./BlogSkeleton";
 
 async function getBlogList() {
     try {
-        const res = await fetch(
-            API_BASE + "/blog",
-            {
-                next: { revalidate: REVALIDATE_SECONDS },
-            }
-        );
-
-        if (!res.ok) {
-            throw new Error("Failed to fetch blogs");
-        }
-
-        const data = await res.json();
-
-        if (data?.status && data?.data) {
-            return data.data;
-        }
-
-        return [];
+        return await getAllBlogs();
     } catch (error) {
         console.error("Blog fetch error:", error);
         return [];
