@@ -54,7 +54,7 @@ export default async function FacilitiesPage() {
                                     <h2>
                                         Best Boutique Hotel in Varanasi
                                     </h2>
-                                    <p className="mt-2">A boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms, a rooftop restaurant, Tafri Lounge and banquet halls. Here is everything included in your stay.</p>
+                                    <p className="mt-2">A boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms, the Urban Chaupal restaurant, the rooftop Tafri Lounge and banquet halls. Here is everything included in your stay.</p>
                                 </div>
                             </div>
                         </div>

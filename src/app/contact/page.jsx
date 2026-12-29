@@ -221,7 +221,7 @@ export default function ContactUsPage() {
                                     </div>
                                 </div>
                                 <p className="text-sm text-gray-500 mt-3">
-                                    Available Monday - Saturday, 9AM - 6PM
+                                    Available 24 hours, every day
                                 </p>
                             </div>
                         </div>
@@ -308,7 +308,7 @@ export default function ContactUsPage() {
                                     <div className="col-lg-6 col-12 mb-24">
                                         <div className="rx-contact-touch-ifrem">
                                             <iframe
-                                                src="https://maps.google.com/maps?width=1405&height=568&hl=en&q=Kakarmatta N.10/60 AM Kakarmatta, DLW Varanasi (U.P) 221004, Varanasi, Uttar Pradesh 221004&t=&z=14&ie=UTF8&iwloc=B&output=embed"
+                                                src={SITE_INFO.mapEmbedUrl}
                                                 className="w-full h-[400px] rounded-lg"
                                                 title="Hotel Elegance Location"
                                             />

@@ -5,6 +5,7 @@ import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
 import Image from 'next/image';
 import Link from 'next/link';
+import { SITE_INFO } from '@/lib/siteInfo';
 import {
     Carousel,
     CarouselContent,
@@ -25,7 +26,7 @@ export const NearbyByAttraction = ({ initialAttractions = [] }) => {
                                 <div className="col-lg-6 col-12 mb-24">
                                     <div className="home-map">
                                         <iframe
-                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14430.626493513324!2d82.9724091871582!3d25.282133999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e31b13d0a0165%3A0xf75a308e5a647f7!2sDev%20Residency%20Hotel%2C%20Varanasi%20(A%20Unit%20of%20The%20Elegance)!5e0!3m2!1sen!2sin!4v1751104855079!5m2!1sen!2sin"
+                                            src={SITE_INFO.mapEmbedUrl}
                                             width="100%"
                                             height="450"
                                             style={{ border: 0 }}

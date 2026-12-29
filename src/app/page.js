@@ -22,7 +22,7 @@ export const metadata = {
   ...buildMetadata({
     title: "Best Hotel in Varanasi near Railway Station | The Elegance",
     description:
-      "The Elegance is a 3-star boutique hotel in Varanasi near Banaras Railway Station and BHU, with 27 AC rooms, breakfast included, a rooftop restaurant and banquet halls.",
+      "The Elegance is a 3-star boutique hotel in Varanasi near Banaras Railway Station and BHU, with 27 AC rooms, breakfast included, a restaurant, rooftop lounge and banquet halls.",
     path: "/",
   }),
   title: { absolute: "Best Hotel in Varanasi near Railway Station | The Elegance" },
