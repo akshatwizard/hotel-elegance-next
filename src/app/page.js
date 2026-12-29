@@ -11,7 +11,6 @@ import { NearByPlace } from "@/components/NearByPlace/NearByPlace";
 import { PositionedUnique } from "@/components/PositionedUnique/PositionedUnique";
 import { NearbyByAttraction } from "@/components/NearbyByAttraction/NearbyByAttraction";
 import { Flyers } from "@/components/Flyers/Flyers";
-import { Suspense } from "react";
 import BannerWrapper from "@/components/Banner/BannerWrapper";
 import NearByPlaceWrapper from "@/components/NearByPlace/NearByPlaceWrapper";
 import NearByAttractionWrapper from "@/components/NearbyByAttraction/NearByAttractionWrapper";
@@ -32,31 +31,19 @@ export default function Home() {
   return (
     <>
       <JsonLd data={hotelSchema()} />
-      <Suspense fallback="loading">
-        <BannerWrapper /> 
-      </Suspense> 
+      <BannerWrapper /> 
       <OtherHotelsSection/>     
       <HomeAboutUs />
       <OurBestServices/>
       <AccommodationDining/>
       <BestRoom/>
-      <Suspense fallback={<div>Loading Testimonials...</div>}>
-        <TestimonialsWrapper/>
-      </Suspense>
-      <Suspense fallback={<div>Loading Nearby Places...</div>}>
-        <NearByPlaceWrapper/>
-      </Suspense>
+      <TestimonialsWrapper/>
+      <NearByPlaceWrapper/>
       <PositionedUnique/>
-      <Suspense fallback={<div>Loading Nearby Attractions...</div>}>
-        <NearByAttractionWrapper/>
-      </Suspense> 
+      <NearByAttractionWrapper/>
            
-      <Suspense fallback={<div>Loading Blog...</div>}>
-        <HomeBlogWrapper/>
-      </Suspense>
-      <Suspense fallback={<div>Loading Flyers...</div>}>
-        <FlyersWrapper/>
-      </Suspense>
+      <HomeBlogWrapper/>
+      <FlyersWrapper/>
 
     </>
   );

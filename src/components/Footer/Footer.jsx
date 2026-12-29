@@ -14,7 +14,7 @@ const Footer = () => {
                                 <div className="rx-social-media footer-widget--about">
                                     <div className="mobile-flex">
                                         <div className="rx-logo">
-                                            <img src="/assets/dev-img/logo/logo-bg.jpg" alt="The Elegance Hotel Varanasi logo" />
+                                            <img src="/assets/dev-img/logo/logo-bg.webp" alt="The Elegance Hotel Varanasi logo" />
                                         </div>
                                         <div className="inner-contact">
                                             <p>

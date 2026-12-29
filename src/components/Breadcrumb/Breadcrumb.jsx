@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { usePathname } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo';
@@ -7,30 +7,19 @@ import { breadcrumbSchema } from '@/lib/seo';
 export default function Breadcrumb({
     title,
     heading,
-    backgroundImage = "/assets/img/banner/banner.jpg",
-    mobileBackgroundImage = "/assets/img/banner/banner.jpg",
+    backgroundImage = "/assets/img/banner/banner.webp",
+    mobileBackgroundImage = "/assets/img/banner/banner.webp",
     subtitle = ""
 }) {
     const pathname = usePathname();
-    const [isMobile, setIsMobile] = useState(false);
-    useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
-    const imageToUse = isMobile && mobileBackgroundImage ? mobileBackgroundImage : backgroundImage;
     return (
         <section className="section-breadcrumb padding-b-50">
             <JsonLd data={breadcrumbSchema(pathname, title)} />
             <div
                 className="rx-breadcrumb-image"
-                style={{ 
-                    backgroundImage: `url('${imageToUse}')`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: isMobile ? 'center' : 'center'
+                style={{
+                    "--breadcrumb-image": `url('${backgroundImage}')`,
+                    "--breadcrumb-image-mobile": `url('${mobileBackgroundImage || backgroundImage}')`,
                 }}
             >
                 <div className="rx-breadcrumb-overlay" />

@@ -1,3 +1,4 @@
+"use client"; // server-rendered images here would be preloaded on every page that links to Home
 import Link from 'next/link';
 import { LeftShapeSVG, RightShapeSVG } from '../SVG/BannerShapes';
 const OtherHotelsSection = () => {
@@ -40,8 +41,9 @@ const OtherHotelsSection = () => {
                         </div>
                         <div className="relative h-64 md:h-auto order-1 lg:order-2">
                             <img
-                                src="/assets/dev-img/other-hotel/elegance-inn.jpg"
+                                src="/assets/dev-img/other-hotel/elegance-inn.webp"
                                 alt="Elegance Inn"
+                                fetchPriority="high"
                                 className="w-full h-full object-cover"
                             />
                         </div>
@@ -74,8 +76,9 @@ const OtherHotelsSection = () => {
                         </div>
                         <div className="relative h-64 md:h-auto order-1 lg:order-2">
                             <img
-                                src="/assets/dev-img/other-hotel/dev-residency.jpg"
+                                src="/assets/dev-img/other-hotel/dev-residency.webp"
                                 alt="Dev Residency"
+                                loading="lazy"
                                 className="w-full h-full object-cover"
                             />
                         </div>
