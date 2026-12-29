@@ -100,9 +100,9 @@ export const banquetGuide = {
 };
 
 export const roomsGuide = {
-  heading: "3 Star Hotel Rooms near Banaras Railway Station, Varanasi",
+  heading: "4 Star Hotel Rooms near Banaras Railway Station, Varanasi",
   intro: [
-    "The Elegance is a 3-star boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms: 19 Standard Rooms, 6 Premium Rooms and 2 Suites. Breakfast is included with every room tariff.",
+    "The Elegance is a 4-star boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms: 19 Standard Rooms, 6 Premium Rooms and 2 Suites. Breakfast is included with every room tariff.",
     "The location puts BHU, Sankat Mochan and Assi Ghat within a short drive, and Kashi Vishwanath Temple about 30 minutes away. It is a practical base for pilgrims, families, wedding guests and business travellers alike.",
   ],
   facts: [
@@ -128,7 +128,7 @@ export const roomsGuide = {
         "Free Wi-Fi and fully air-conditioned rooms",
         "Smart TV, kettle, hair dryer and safety locker in the room",
         "Lift and 24-hour power backup",
-        "24x7 dining, Urban Chaupal restaurant and the rooftop Tafri Lounge",
+        "Urban Chaupal restaurant (until 10:30 PM) and the rooftop Tafri Lounge",
         "Pickup and drop service",
         "Laundry and on-demand ironing",
         "Doctor on call and guides on request",
@@ -163,8 +163,8 @@ export const roomsGuide = {
   ],
   faqs: [
     {
-      q: "Is The Elegance a 3-star hotel?",
-      a: "Yes. The Elegance is a 3-star boutique hotel on DLW Road, near Banaras Railway Station and BHU.",
+      q: "Is The Elegance a 4-star hotel?",
+      a: "Yes. The Elegance is a 4-star boutique hotel on DLW Road, near Banaras Railway Station and BHU.",
     },
     {
       q: "Which room is best for two friends or a parent and child?",
@@ -215,7 +215,7 @@ export const roomsGuide = {
 export const restaurantGuide = {
   heading: "Urban Chaupal: Multi-Cuisine Family Restaurant on DLW Road, Varanasi",
   intro: [
-    "Urban Chaupal is the restaurant at The Elegance, a 3-star boutique hotel on DLW Road near Banaras Railway Station and close to BLW. The menu covers Indian, Mughlai, Chinese and Continental food, so a family with different tastes can eat at one table.",
+    "Urban Chaupal is the restaurant at The Elegance, a 4-star boutique hotel on DLW Road near Banaras Railway Station and close to BLW. The menu covers Indian, Mughlai, Chinese and Continental food, so a family with different tastes can eat at one table.",
   ],
   facts: [
     { label: "Open", value: "Every day, 7:30 AM to 10:30 PM" },
@@ -457,7 +457,7 @@ export const roomGuides = {
   "standard-room": {
     heading: "Standard Room near Banaras Railway Station, Varanasi",
     intro: [
-      "Our 19 Standard Rooms are clean, quiet double rooms at The Elegance, a 3-star boutique hotel on DLW Road near Banaras Railway Station. Each is 220 sq ft with a double bed and an attached bathroom, and suits solo travellers, couples and business guests.",
+      "Our 19 Standard Rooms are clean, quiet double rooms at The Elegance, a 4-star boutique hotel on DLW Road near Banaras Railway Station. Each is 220 sq ft with a double bed and an attached bathroom, and suits solo travellers, couples and business guests.",
       "Rooms are cleaned every day with fresh linen and towels, and stay cool with full air-conditioning and power backup, so you get a good night's sleep after a long day at the ghats or temples.",
     ],
     facts: [
@@ -478,7 +478,7 @@ export const roomGuides = {
   "premium-room": {
     heading: "Premium Twin Bed Room in Varanasi",
     intro: [
-      "The Premium Room has two twin beds, so two guests each get their own bed. It is 250 sq ft and suits friends travelling together, colleagues on a work trip, or a parent with a grown child. There are 6 Premium Rooms at The Elegance, a 3-star boutique hotel on DLW Road near Banaras Railway Station.",
+      "The Premium Room has two twin beds, so two guests each get their own bed. It is 250 sq ft and suits friends travelling together, colleagues on a work trip, or a parent with a grown child. There are 6 Premium Rooms at The Elegance, a 4-star boutique hotel on DLW Road near Banaras Railway Station.",
       "Like every room, it is fully air-conditioned with power backup, cleaned daily, and breakfast is included in the tariff.",
     ],
     facts: [
@@ -497,7 +497,7 @@ export const roomGuides = {
     ],
   },
   "suite-room": {
-    heading: "Suite Room in Varanasi at a 3-Star Boutique Hotel",
+    heading: "Suite Room in Varanasi at a 4-Star Boutique Hotel",
     intro: [
       "Our two Suites are the largest rooms at The Elegance: 300 sq ft with a king size bed, an attached bathroom and extra space to relax. They suit couples, special occasions and guests who want more room during a longer stay in Varanasi.",
       "The hotel is on DLW Road near Banaras Railway Station, about 15 minutes from BHU and 30 minutes from Kashi Vishwanath Temple. Breakfast is included in the tariff.",
@@ -549,7 +549,7 @@ export function blogStayBlock(slug = "") {
     title: lm ? `Staying near ${lm.name}?` : "Where to stay in Varanasi",
     text:
       (lm ? `The Elegance is ${lm.dist} from ${lm.name}. ` : "") +
-      "We are a 3-star boutique hotel on DLW Road near Banaras Railway Station, with 27 AC rooms from ₹5,000 a night, breakfast included, and pickup and drop on request.",
+      "We are a 4-star boutique hotel on DLW Road near Banaras Railway Station, with 27 AC rooms from ₹5,000 a night, breakfast included, and pickup and drop on request.",
     links: [
       { href: "/hotel-rooms-in-varanasi", label: "View rooms" },
       { href: "/tariff", label: "Tariff" },
@@ -584,9 +584,9 @@ export const blogGuides = {
     ],
   },
   "best-3-star-hotels-near-kashi-vishwanath-temple-varanasi": {
-    heading: "The Elegance: a 3-star hotel for your Kashi Vishwanath visit",
+    heading: "The Elegance: a 4-star hotel for your Kashi Vishwanath visit",
     intro: [
-      "The Elegance is a 3-star boutique hotel on DLW Road near Banaras Railway Station, about 6 km (around 30 minutes by taxi) from Kashi Vishwanath Temple. You get a quieter base away from the old-city lanes, with easy access to BHU, Sankat Mochan and Assi Ghat.",
+      "The Elegance is a 4-star boutique hotel on DLW Road near Banaras Railway Station, about 6 km (around 30 minutes by taxi) from Kashi Vishwanath Temple. You get a quieter base away from the old-city lanes, with easy access to BHU, Sankat Mochan and Assi Ghat.",
     ],
     facts: [
       { label: "Rooms", value: "27 AC rooms: Standard, Premium (twin), Suite" },
@@ -599,14 +599,14 @@ export const blogGuides = {
     ],
     faqs: [
       { q: "How far is The Elegance from Kashi Vishwanath Temple?", a: "About 6 km, around 30 minutes by taxi." },
-      { q: "Is The Elegance a 3-star hotel?", a: "Yes. It is a 3-star boutique hotel near Banaras Railway Station and BHU." },
+      { q: "Is The Elegance a 4-star hotel?", a: "Yes. It is a 4-star boutique hotel near Banaras Railway Station and BHU." },
       { q: "Is breakfast included?", a: "Yes, breakfast is included in the room tariff." },
     ],
   },
   "hotel-near-railway-station": {
     heading: "The Elegance: hotel near Banaras Railway Station",
     intro: [
-      "The Elegance is a 3-star boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms and breakfast included. Pickup and drop is available, so tell us your train details when you book.",
+      "The Elegance is a 4-star boutique hotel on DLW Road, near Banaras Railway Station, with 27 air-conditioned rooms and breakfast included. Pickup and drop is available, so tell us your train details when you book.",
     ],
     facts: [
       { label: "Location", value: "N 10/60, Kakarmatta, DLW Road, near Banaras Railway Station" },
