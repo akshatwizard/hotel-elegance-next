@@ -196,11 +196,13 @@ export default function RoomDetailPage() {
                                                             <img
                                                                 src={img}
                                                                 alt={`${room.title} - View ${index + 1}`}
+                                                                loading={index === 0 ? 'eager' : 'lazy'}
                                                                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                                                             />
                                                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                                                             <button
                                                                 onClick={() => setShowLightbox(true)}
+                                                                aria-label="View photo full screen"
                                                                 className="absolute top-6 right-6 bg-white/90 backdrop-blur-sm text-gray-900 p-3 rounded-full hover:bg-white transition-all duration-300 shadow-lg hover:shadow-xl z-10"
                                                             >
                                                                 <Maximize className="w-5 h-5" />
@@ -253,6 +255,7 @@ export default function RoomDetailPage() {
                                                 <CarouselItem key={index} className="pl-2 basis-1/5 md:basis-1/6 lg:basis-1/5">
                                                     <button
                                                         onClick={() => handleThumbClick(index)}
+                                                        aria-label={`Show photo ${index + 1}`}
                                                         className={`relative rounded overflow-hidden transition-all duration-300 w-full ${selectedImage === index
                                                                 ? 'ring-2 ring-[#aa833f] scale-105 shadow-lg'
                                                                 : 'opacity-70 hover:opacity-100'
@@ -318,7 +321,7 @@ export default function RoomDetailPage() {
                                                     key={tab}
                                                     onClick={() => setActiveTab(tab)}
                                                     className={`px-6 py-4 font-semibold text-lg uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${activeTab === tab
-                                                            ? 'text-[#aa833f] border-b-2 border-[#aa833f] bg-amber-50'
+                                                            ? 'text-[#7d5f2b] border-b-2 border-[#aa833f] bg-amber-50'
                                                             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                                                         }`}
                                                 >
@@ -464,6 +467,7 @@ export default function RoomDetailPage() {
                 <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
                     <button
                         onClick={() => setShowLightbox(false)}
+                        aria-label="Close photo"
                         className="absolute top-6 right-6 text-white hover:text-amber-300 transition-colors duration-300 z-10"
                     >
                         <X className="w-8 h-8" />
@@ -473,6 +477,7 @@ export default function RoomDetailPage() {
                             const newIndex = (selectedImage - 1 + room.gallery.length) % room.gallery.length;
                             handleThumbClick(newIndex);
                         }}
+                        aria-label="Previous photo"
                         className="absolute left-6 text-white hover:text-amber-300 transition-colors duration-300 z-10"
                     >
                         <ChevronLeft className="w-10 h-10" />
@@ -494,6 +499,7 @@ export default function RoomDetailPage() {
                             const newIndex = (selectedImage + 1) % room.gallery.length;
                             handleThumbClick(newIndex);
                         }}
+                        aria-label="Next photo"
                         className="absolute right-6 text-white hover:text-amber-300 transition-colors duration-300 z-10"
                     >
                         <ChevronRight className="w-10 h-10" />

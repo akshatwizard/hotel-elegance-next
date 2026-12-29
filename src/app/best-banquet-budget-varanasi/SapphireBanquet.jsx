@@ -3,8 +3,7 @@ import React, { useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import Image from 'next/image';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import { bindGallery } from '@/lib/gallery';
 import { imageTosvg } from '@/utils/imageToSvg';
 import {
     Carousel,
@@ -37,26 +36,6 @@ const SapphireBanquet = ({ sapphireData }) => {
             once: true,
             offset: 100,
         });
-        if (galleryImages.length > 0) {
-            Fancybox.bind("[data-fancybox='gallery-sapphire']", {
-                Thumbs: {
-                    autoStart: true,
-                },
-                Toolbar: {
-                    display: {
-                        left: ["infobar"],
-                        middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                        right: ["slideshow", "download", "thumbs", "close"],
-                    },
-                },
-                Images: {
-                    zoom: true,
-                    zoomOpacity: "auto",
-                    click: "close",
-                    wheel: "slide",
-                },
-            });
-        }
         if (typeof window !== 'undefined') {
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', () => {
@@ -66,9 +45,7 @@ const SapphireBanquet = ({ sapphireData }) => {
                 imageTosvg();
             }
         }
-        return () => {
-            Fancybox.destroy();
-        };
+        return bindGallery("[data-fancybox='gallery-sapphire']");
     }, [galleryImages]);
 
     if (isLoading) {

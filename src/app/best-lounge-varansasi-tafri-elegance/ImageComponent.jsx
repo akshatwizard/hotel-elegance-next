@@ -2,8 +2,7 @@
 import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import { GALLERY_OPTIONS, bindGallery } from '@/lib/gallery';
 import { imageTosvg } from '@/utils/imageToSvg';
 import Image from 'next/image';
 const ImageComponent = ({ imagesData }) => {
@@ -29,26 +28,7 @@ const ImageComponent = ({ imagesData }) => {
                 imageTosvg();
             }
         }
-        if (galleryImages.length > 0) {
-            Fancybox.bind("[data-fancybox='gallery']", {
-                Thumbs: {
-                    autoStart: false,
-                },
-                Toolbar: {
-                    display: {
-                        left: ["infobar"],
-                        middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                        right: ["slideshow", "download", "thumbs", "close"],
-                    },
-                },
-                Images: {
-                    zoom: true,
-                },
-            });
-        }
-        return () => {
-            Fancybox.destroy();
-        };
+        return bindGallery("[data-fancybox='gallery']", { ...GALLERY_OPTIONS, Thumbs: { autoStart: false }, Images: { zoom: true } });
     }, [galleryImages]);
 
     const getAnimationDelay = (index) => {

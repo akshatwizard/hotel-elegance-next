@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import { bindGallery } from '@/lib/gallery';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import Link from "next/link";
@@ -11,11 +10,7 @@ export default function BlogDetailsPage({ blog }) {
         return { __html: htmlContent };
     };
     useEffect(() => {
-        Fancybox.bind("[data-fancybox]", {
-        });
-        return () => {
-            Fancybox.destroy();
-        };
+        return bindGallery("[data-fancybox]", {});
     }, []);
     const getAnimationDelay = (index) => {
         const delays = ['100', '200', '300', '400'];

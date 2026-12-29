@@ -43,6 +43,7 @@ export function NeatByPlaceListPage({ initialNearByPlace }) {
                                             <img
                                                 src={place.image_url}
                                                 alt={place.title}
+                                                loading={index === 0 ? 'eager' : 'lazy'}
                                                 className="w-full object-cover"
                                                 onError={(e) => {
                                                     e.target.src = '/assets/img/placeholder-image.jpg';

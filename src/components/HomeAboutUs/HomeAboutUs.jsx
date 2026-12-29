@@ -4,7 +4,7 @@ import { LeftShapeSVG, RightShapeSVG } from '../SVG/BannerShapes';
 export const HomeAboutUs = () => { 
 
   return (
-    <section className="section-about padding-tb-50">
+    <section id="about-us" className="section-about padding-tb-50">
       <div className="container">
         <div className="row mb-minus-24">
           <div
@@ -15,9 +15,12 @@ export const HomeAboutUs = () => {
                 src="/assets/dev-img/about-us.webp"
                 alt="The Elegance Hotel facade near Banaras Railway Station, Varanasi, with the Kashi ghats skyline"
                 className="rx-white-img"
+                loading="lazy"
+                width={636}
+                height={485}
               />
               <div className="rx-rounded-circle">
-                <a href="#">
+                <a href="#about-us" aria-label="About us">
                   <svg viewBox="0 0 100 100" width={100} height={100}>
                     <defs>
                       <path

@@ -124,6 +124,7 @@ export default function tariffPage() {
                                                     src={room.image}
                                                     className="h-full w-full object-cover group-hover/card:scale-110 transition-transform duration-700"
                                                     alt={room.title}
+                                                    loading={index === 0 ? 'eager' : 'lazy'}
                                                 />
                                             </CardItem>
                                             <div className="p-6">

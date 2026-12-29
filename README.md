@@ -9,6 +9,11 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 ```
 
+## Styles and icons
+Edit `public/assets/css/style.css`. `npm run build` first runs `scripts/build-css.mjs`, which joins Bootstrap, the icons
+and `style.css` into `public/assets/css/site.min.css`, leaving out rules and icons the site does not use. The live site
+loads that file; `npm run dev` loads the full files. Any Remix icon works: write its full class name (`ri-...`) in `src`.
+
 ## Configuration
 - `NEXT_PUBLIC_API_BASE` - backend API base URL (defaults to the current production backend in `src/lib/config.js`).
 
