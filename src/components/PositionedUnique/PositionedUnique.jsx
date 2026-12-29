@@ -74,7 +74,7 @@ export const PositionedUnique = () => {
                                                 <em className="italic-text">5 minutes</em>
                                             </h6>
                                             <div className="greyscale-0 facts-desc">
-                                                to Cant Railway Station
+                                                to Banaras Railway Station
                                             </div>
                                         </div>
                                     </div>

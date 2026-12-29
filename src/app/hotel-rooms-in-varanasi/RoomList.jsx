@@ -251,6 +251,9 @@ export default function RoomsListPage() {
                                                 </div>
                                             ))}
                                         </div>
+                                        <p className="mt-4! mb-4! text-sm text-gray-700">
+                                            {roomsData.pageContent.offersNote}
+                                        </p>
                                         <button
                                             onClick={() => {
                                                 setSelectedRoom({
