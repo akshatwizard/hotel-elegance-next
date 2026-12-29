@@ -84,7 +84,7 @@ export const PositionedUnique = () => {
                                         </div> */}
                                         <div>
                                             <h6 className="heading h3 greyscale-0 mb-0 facts-title">
-                                                <em className="italic-text">21 minutes</em>
+                                                <em className="italic-text">30 minutes</em>
                                             </h6>
                                             <div className="greyscale-0 facts-desc">
                                                 to Kashi Vishwanath Temple
