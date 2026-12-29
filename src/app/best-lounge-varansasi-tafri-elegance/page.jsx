@@ -34,7 +34,7 @@ export default async function TafriLoungePage() {
         <>
             <Breadcrumb 
                 title="Tafri Lounge by Elegance" heading="Tafri Lounge - Best Lounge in Varanasi" 
-                backgroundImage="/assets/dev-img/bread-banner/Taffri.jpg"
+                backgroundImage="/assets/dev-img/bread-banner/Taffri.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Tafri-Lounge.jpg"
                 subtitle=""
             />

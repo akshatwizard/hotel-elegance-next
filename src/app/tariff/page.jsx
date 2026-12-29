@@ -56,7 +56,7 @@ export default function tariffPage() {
             {/* Breadcrumb */}
             <Breadcrumb 
                 title="Tariff" heading="Hotel Room Tariff in Varanasi" 
-                backgroundImage="/assets/dev-img/bread-banner/best=room-rates-varanasi.jpeg"
+                backgroundImage="/assets/dev-img/bread-banner/best=room-rates-varanasi.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Tariff.jpg"
                 subtitle=""
             />

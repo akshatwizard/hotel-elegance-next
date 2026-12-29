@@ -198,7 +198,7 @@ const SapphireBanquet = ({ sapphireData }) => {
                                                             className="w-full h-48 md:h-56 lg:h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                                             width={350}
                                                             height={350}
-                                                            sizes='300'
+                                                            sizes='(max-width: 768px) 50vw, 350px'
                                                         />
                                                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>
                                                     </a>
@@ -226,7 +226,7 @@ const SapphireBanquet = ({ sapphireData }) => {
                             <div className="group bg-[#a27121] rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border border-white">
                                 <div className="relative h-70  w-full">
                                     <img
-                                        src="/assets/dev-img/sapphire.jpg"
+                                        src="/assets/dev-img/sapphire.webp"
                                         alt="Onex Banquet Logo"
                                         className="rounded! object-contain h-full w-full filter drop-shadow-lg"
                                     />

@@ -107,7 +107,7 @@ const ImageComponent = ({ imagesData }) => {
                                         loading="lazy"
                                         width={350}
                                         height={300}
-                                        sizes='300'
+                                        sizes='(max-width: 768px) 50vw, 350px'
                                     />
                                     <div className="gallery-overlay">
                                         <div className="overlay-content">

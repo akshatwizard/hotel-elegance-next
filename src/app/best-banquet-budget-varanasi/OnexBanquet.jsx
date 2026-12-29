@@ -194,7 +194,7 @@ const OnexBanquet = ({ onexData }) => {
                                                             className="w-full h-48 md:h-56 lg:h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                                             width={350}
                                                             height={350}
-                                                            sizes='300'
+                                                            sizes='(max-width: 768px) 50vw, 350px'
                                                             loading="lazy"
                                                         />
                                                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>

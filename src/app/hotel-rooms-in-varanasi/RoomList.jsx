@@ -76,7 +76,7 @@ export default function RoomsListPage() {
         <>
             <Breadcrumb
                 title={roomsData.pageContent.breadcrumbTitle} heading="Luxury Hotel Rooms in Varanasi"
-                backgroundImage="/assets/dev-img/bread-banner/elegance-rooms-varanasi.jpeg"
+                backgroundImage="/assets/dev-img/bread-banner/elegance-rooms-varanasi.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/Rooms.jpg"
                 subtitle=""
             />

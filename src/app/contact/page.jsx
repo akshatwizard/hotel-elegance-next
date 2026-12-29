@@ -149,7 +149,7 @@ export default function ContactUsPage() {
             {/* Breadcrumb */}
             <Breadcrumb 
                 title="Contact Us" heading="Contact The Elegance Hotel, Varanasi" 
-                backgroundImage="/assets/img/banner/banner.jpg"
+                backgroundImage="/assets/img/banner/banner.webp"
                 subtitle=""
             />
             <section className="py-10 md:py-10 bg-gradient-to-b from-gray-50 to-white contact-us-card">

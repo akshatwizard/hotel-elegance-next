@@ -79,7 +79,7 @@ export const NearbyByAttraction = ({ initialAttractions = [] }) => {
                                                                             className="w-full h-48 md:h-56 object-cover transition-transform duration-500 group-hover:scale-105"
                                                                             width={200}
                                                                             height={200}
-                                                                            sizes='300'
+                                                                            sizes='(max-width: 640px) 100vw, 350px'
                                                                         />
                                                                         <div className="map-title absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent p-2">
                                                                             <div className="flex justify-between items-start">

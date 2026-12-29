@@ -47,22 +47,22 @@ export default function RestaurantPage() {
     const galleryImages = [
         {
             id: 1,
-            src: "/assets/dev-img/restaurant/restaurant-1.jpg",
+            src: "/assets/dev-img/restaurant/restaurant-1.webp",
             alt: "Restaurant Gallery 1",
         },
         {
             id: 2,
-            src: "/assets/dev-img/restaurant/restaurant-2.jpg",
+            src: "/assets/dev-img/restaurant/restaurant-2.webp",
             alt: "Restaurant Gallery 2",
         },
         {
             id: 3,
-            src: "/assets/dev-img/restaurant/restaurant-3.jpg",
+            src: "/assets/dev-img/restaurant/restaurant-3.webp",
             alt: "Restaurant Gallery 3",
         },
         {
             id: 4,
-            src: "/assets/dev-img/restaurant/restaurant-4.jpg",
+            src: "/assets/dev-img/restaurant/restaurant-4.webp",
             alt: "Restaurant Gallery 4",
         }
     ];
@@ -71,7 +71,7 @@ export default function RestaurantPage() {
             {/* Breadcrumb */}
             <Breadcrumb
                 title="Restaurant" heading="Budget Family Restaurant in Varanasi"
-                backgroundImage="/assets/dev-img/bread-banner/best-restaurant-varanasi-elegance.jpeg"
+                backgroundImage="/assets/dev-img/bread-banner/best-restaurant-varanasi-elegance.webp"
                 mobileBackgroundImage="/assets/dev-img/bread-banner/mobile/resturant.jpg"
                 subtitle=""
             />
@@ -153,22 +153,22 @@ export default function RestaurantPage() {
                                             <div className="row mb-minus-24 rx-side-menu-image">
                                                 <div className="col-lg-6 col-12 mb-24">
                                                     <div className="inner-img radius-one">
-                                                        <img src="/assets/dev-img/restaurant/Unmatched-Pampering-at-Elegance.jpg" alt="Urban Chaupal Restaurant logo" />
+                                                        <img src="/assets/dev-img/restaurant/Unmatched-Pampering-at-Elegance.webp" alt="Urban Chaupal Restaurant logo" />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6 col-12 mb-24 d-none-991">
                                                     <div className="inner-img radius-two">
-                                                        <img src="/assets/dev-img/restaurant/A-Haven-for-Indian-Cuisine-Lovers.jpg" alt="Dining hall at Urban Chaupal Restaurant, The Elegance Hotel Varanasi" />
+                                                        <img src="/assets/dev-img/restaurant/A-Haven-for-Indian-Cuisine-Lovers.webp" alt="Dining hall at Urban Chaupal Restaurant, The Elegance Hotel Varanasi" />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6 col-12 mb-24 d-none-991">
                                                     <div className="inner-img radius-three">
-                                                        <img src="/assets/dev-img/restaurant/Casual-Elegance-Timeless-Taste.jpg" alt="Cosy booth seating at Urban Chaupal Restaurant" />
+                                                        <img src="/assets/dev-img/restaurant/Casual-Elegance-Timeless-Taste.webp" alt="Cosy booth seating at Urban Chaupal Restaurant" />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6 col-12 mb-24 d-none-991">
                                                     <div className="inner-img radius-four">
-                                                        <img src="/assets/dev-img/restaurant/Capture-Moments-of-Delight.jpg" alt="Urban Chaupal Restaurant signboard" />
+                                                        <img src="/assets/dev-img/restaurant/Capture-Moments-of-Delight.webp" alt="Urban Chaupal Restaurant signboard" />
                                                     </div>
                                                 </div>
                                             </div>
