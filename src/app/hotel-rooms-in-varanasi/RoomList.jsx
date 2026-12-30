@@ -122,6 +122,7 @@ export default function RoomsListPage() {
                                     <img
                                         src={room.image}
                                         alt={room.title}
+                                        loading="lazy"
                                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                     />
                                     <div className="absolute inset-0 bg-black/60"></div>
@@ -177,7 +178,7 @@ export default function RoomsListPage() {
                                         </button>
                                         <Link
                                             href={`/hotel-rooms-in-varanasi/${room.slug}`}
-                                            className="px-4 py-3 border-2 border-amber-600 text-amber-600 rounded-xl font-semibold hover:bg-amber-50 transition-all duration-300 inline-flex items-center justify-center"
+                                            className="px-4 py-3 border-2 border-amber-600 text-amber-700 rounded-xl font-semibold hover:bg-amber-50 transition-all duration-300 inline-flex items-center justify-center"
                                         >
                                             View Details
                                         </Link>
@@ -235,7 +236,7 @@ export default function RoomsListPage() {
                                             {roomsData.pageContent.offers.map((offer, index) => (
                                                 <div key={index} className="flex items-center justify-between p-3 bg-amber-50 rounded-lg">
                                                     <span className="font-medium text-gray-700">{offer.title}</span>
-                                                    <span className="font-bold text-amber-600">{offer.discount}</span>
+                                                    <span className="font-bold text-amber-700">{offer.discount}</span>
                                                 </div>
                                             ))}
                                         </div>

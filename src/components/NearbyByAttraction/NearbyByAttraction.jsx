@@ -1,7 +1,5 @@
 "use client";
 import React, { useEffect } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -48,6 +46,7 @@ export const NearbyByAttraction = ({ initialAttractions = [] }) => {
                                         <div className="near-by-attraction-slider relative">
                                             <Carousel
                                                 className="w-full"
+                                                aria-label="Nearby attractions"
                                                 opts={{
                                                     loop: true,
                                                     align: "start",

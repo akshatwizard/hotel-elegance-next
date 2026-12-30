@@ -260,14 +260,16 @@
 }
 @font-face {
   font-family:"superior-title";
-  src: url("../fonts/superior-title-font/SuperiorTitleTRIAL-Regular-BF642f8c4ba8c96.otf") format("truetype");
+  src: url("../fonts/superior-title-font/SuperiorTitleTRIAL-Regular-BF642f8c4ba8c96.woff2") format("woff2"), url("../fonts/superior-title-font/SuperiorTitleTRIAL-Regular-BF642f8c4ba8c96.otf") format("opentype");
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family:"source-sans-pro";
-  src: url("../fonts/source-sans-pro/SourceSansPro-Regular.ttf") format("truetype");
+  src: url("../fonts/source-sans-pro/SourceSansPro-Regular.woff2") format("woff2"), url("../fonts/source-sans-pro/SourceSansPro-Regular.ttf") format("truetype");
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
@@ -1745,7 +1747,7 @@ header .header-fixed {
   }
 
   .rx-inner-menu-desk .rx-main-menu ul li {
-    margin-right: 30px;
+    margin-right: 20px;
   }
 }
 
@@ -4266,7 +4268,7 @@ footer {
   display: flex;
 }
 
-.rx-rooms-box-2 .inner-back-side .rx-button a {
+.rx-rooms-box-2 .inner-back-side .rx-button :is(a, button) {
   padding: 4px 12px;
   font-size: 16px;
 }
@@ -6676,7 +6678,7 @@ figure {
 }
 .fact-card {
     border-bottom: 2px solid #dbdbdb;
-    background-color: #aa7524;
+    background-color: #96661d;
     text-align: center;
     justify-content: center;
     align-items: center;

@@ -3,8 +3,7 @@ import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { imageTosvg } from '@/utils/imageToSvg';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import { bindGallery } from '@/lib/gallery';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 export default function RestaurantPage() {
     useEffect(() => {
@@ -12,24 +11,6 @@ export default function RestaurantPage() {
             duration: 1000,
             once: true,
             offset: 100,
-        });
-        Fancybox.bind("[data-fancybox='restaurant-gallery']", {
-            Thumbs: {
-                autoStart: true,
-            },
-            Toolbar: {
-                display: {
-                    left: ["infobar"],
-                    middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                    right: ["slideshow", "download", "thumbs", "close"],
-                },
-            },
-            Images: {
-                zoom: true,
-                zoomOpacity: "auto",
-                click: "close",
-                wheel: "slide",
-            },
         });
         if (typeof window !== 'undefined') {
             if (document.readyState === 'loading') {
@@ -40,9 +21,7 @@ export default function RestaurantPage() {
                 imageTosvg();
             }
         }
-        return () => {
-            Fancybox.destroy();
-        };
+        return bindGallery("[data-fancybox='restaurant-gallery']");
     }, []);
     const galleryImages = [
         {

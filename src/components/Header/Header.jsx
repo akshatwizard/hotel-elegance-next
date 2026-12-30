@@ -115,6 +115,7 @@ export const Header = () => {
                                     <a
                                         target="_blank" rel="noopener noreferrer"
                                         href="https://www.facebook.com/theelegancehotel/"
+                                        aria-label="The Elegance on Facebook"
                                     >
                                         <i className="ri-facebook-line" />
                                     </a>
@@ -123,12 +124,13 @@ export const Header = () => {
                                     <a
                                         target="_blank" rel="noopener noreferrer"
                                         href="https://www.instagram.com/theelegancehotel/"
+                                        aria-label="The Elegance on Instagram"
                                     >
                                         <i className="ri-instagram-line" />
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance">
+                                    <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance" aria-label="Chat with us on WhatsApp">
                                         <i className="ri-whatsapp-line" />
                                     </a>
                                 </li>
@@ -213,6 +215,11 @@ export const Header = () => {
                                                 Blog
                                             </Link>
                                         </li>
+                                        <li className="nav-item">
+                                            <Link className="nav-link" href="/contact">
+                                                Contact
+                                            </Link>
+                                        </li>
                                     </ul>
                                     <div className="header-button">
                                         {/* <a
@@ -252,6 +259,7 @@ export const Header = () => {
                     <button
                         type="button"
                         className="rx-close-menu"
+                        aria-label="Close menu"
                         onClick={closeMobileMenu}
                     >
                         ×
@@ -316,6 +324,7 @@ export const Header = () => {
                                         <a
                                             target="_blank" rel="noopener noreferrer"
                                             href="https://www.facebook.com/theelegancehotel/"
+                                            aria-label="The Elegance on Facebook"
                                         >
                                             <i className="ri-facebook-fill" />
                                         </a>
@@ -324,12 +333,13 @@ export const Header = () => {
                                         <a
                                             target="_blank" rel="noopener noreferrer"
                                             href="https://www.instagram.com/theelegancehotel/"
+                                            aria-label="The Elegance on Instagram"
                                         >
                                             <i className="ri-instagram-line" />
                                         </a>
                                     </li>
                                     <li className="list-inline-item">
-                                        <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance">
+                                        <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance" aria-label="Chat with us on WhatsApp">
                                             <i className="ri-whatsapp-line" />
                                         </a>
                                     </li>

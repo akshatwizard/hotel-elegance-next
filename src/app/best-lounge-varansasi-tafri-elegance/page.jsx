@@ -80,6 +80,7 @@ export default async function TafriLoungePage() {
                                             className="absolute inset-0 w-full h-full"
                                             src="https://www.youtube.com/embed/v_HL8E9EpA8?rel=0&controls=0&autoplay=1&mute=1&loop=1&playlist=v_HL8E9EpA8"
                                             title="Hotel Elegance Video Intro"
+                                            loading="lazy"
                                             frameBorder="0"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                             allowFullScreen

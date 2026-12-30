@@ -6,6 +6,10 @@
 import ConversionTracker from "@/components/Analytics/ConversionTracker";
     import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/utils/metadata";
 
+    const STYLESHEETS = process.env.NODE_ENV === "development"
+      ? ["/assets/css/vendor/bootstrap.min.css", "/assets/css/vendor/remixicon.css", "/assets/css/style.css"]
+      : ["/assets/css/site.min.css"];
+
     export const metadata = {
       metadataBase: new URL(SITE_URL),
       title: {
@@ -36,32 +40,18 @@ import ConversionTracker from "@/components/Analytics/ConversionTracker";
               href="/assets/dev-img/logo/fav.png"
               type="image/png"
             />
-            <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css?v=7.0.0" />
-            <link rel="stylesheet" href="/assets/css/vendor/remixicon.css?v=7.0.0" />
-            {/* <link rel="stylesheet" href="assets/css/vendor/aos.css" /> */}
-            {/* <link rel="stylesheet" href="assets/css/vendor/animate.min.css" /> */}
-            {/* <link rel="stylesheet" href="assets/css/vendor/jquery.fancybox.min.css"/> */}
-            {/* <link rel="stylesheet" href="assets/css/vendor/slick.min.css" />
-            <link rel="stylesheet" href="assets/css/vendor/owl.carousel.min.css" />
-            <link rel="stylesheet" href="assets/css/vendor/swiper-bundle.min.css" /> */}
-            {/* Main Style */}
-            <link rel="stylesheet" href="/assets/css/style.css?v=4.3.3.0" />        
+            <link rel="preload" href="/assets/fonts/source-sans-pro/SourceSansPro-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+            <link rel="preload" href="/assets/fonts/superior-title-font/SuperiorTitleTRIAL-Regular-BF642f8c4ba8c96.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+            {/* While editing, the full files; on the live site, one trimmed file made by scripts/build-css.mjs */}
+            {STYLESHEETS.map((href) => <link key={href} rel="stylesheet" href={href} />)}
           </head>
           <body>
             <div className="page-wraper">
               <Header />
-              {children}
+              <main>{children}</main>
               <ToastDisplay />
               <Footer />
             </div>
-            <script src="/assets/js/vendor/bootstrap.bundle.min.js" defer></script>
-            {/* <script src="assets/js/vendor/aos.js"></script>
-            <script src="assets/js/vendor/smoothscroll.min.js"></script>
-            <script src="assets/js/vendor/jquery.fancybox.min.js"></script>
-            <script src="assets/js/vendor/slick.min.js"></script>
-            <script src="assets/js/vendor/owl.carousel.min.js"></script>
-            <script src="assets/js/vendor/swiper-bundle.min.js"></script>
-            <script src="assets/js/main.js"></script> */}
             <ConversionTracker />
             <Script
               src="https://www.googletagmanager.com/gtag/js?id=G-ZNW7VCL3YL"

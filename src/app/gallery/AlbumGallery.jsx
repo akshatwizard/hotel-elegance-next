@@ -4,8 +4,8 @@ import { API_BASE } from "@/lib/config";
 import React, { useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import Image from 'next/image';
+import { bindGallery } from '@/lib/gallery';
 import { useRouter } from 'next/navigation';
 export default function AlbumGallery({ initialData, currentAlbumId }) {
     const router = useRouter();
@@ -17,29 +17,7 @@ export default function AlbumGallery({ initialData, currentAlbumId }) {
             once: true,
             offset: 100,
         });
-        if (galleryData?.data?.images?.length > 0) {
-            Fancybox.bind("[data-fancybox='gallery']", {
-                Thumbs: {
-                    autoStart: true,
-                },
-                Toolbar: {
-                    display: {
-                        left: ["infobar"],
-                        middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                        right: ["slideshow", "download", "thumbs", "close"],
-                    },
-                },
-                Images: {
-                    zoom: true,
-                    zoomOpacity: "auto",
-                    click: "close",
-                    wheel: "slide",
-                },
-            });
-        }
-        return () => {
-            Fancybox.destroy();
-        };
+        return bindGallery("[data-fancybox='gallery']");
     }, [galleryData]);
     const handleAlbumClick = async (albumId) => {
         setLoadingAlbum(albumId);        
@@ -126,10 +104,12 @@ export default function AlbumGallery({ initialData, currentAlbumId }) {
                                             data-fancybox="gallery"
                                             data-caption={image.title || `Gallery Image ${index + 1}`}
                                         >
-                                            <img
+                                            <Image
                                                 src={image.image_url}
                                                 alt={image.title || `Gallery Image ${index + 1}`}
-                                                loading="lazy"
+                                                width={600}
+                                                height={400}
+                                                sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 400px"
                                                 className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
                                             />
                                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">

@@ -3,8 +3,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import AOS from 'aos';
 import Image from 'next/image';
 import 'aos/dist/aos.css';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import { bindGallery } from '@/lib/gallery';
 import {
     Carousel,
     CarouselContent,
@@ -17,7 +16,6 @@ import Autoplay from "embla-carousel-autoplay";
 const OnexBanquet = ({ onexData }) => {
     const [isLoading, setIsLoading] = useState(!onexData);
     const [banquetData, setBanquetData] = useState(onexData?.data || null);
-    const fancyboxInitialized = useRef(false);
 
     useEffect(() => {
         AOS.init({
@@ -25,37 +23,7 @@ const OnexBanquet = ({ onexData }) => {
             once: true,
             offset: 100,
         });
-        if (!fancyboxInitialized.current) {
-            Fancybox.bind("[data-fancybox='gallery-onex']", {
-                Thumbs: {
-                    autoStart: true,
-                },
-                Toolbar: {
-                    display: {
-                        left: ["infobar"],
-                        middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                        right: ["slideshow", "download", "thumbs", "close"],
-                    },
-                },
-                Images: {
-                    zoom: true,
-                    zoomOpacity: "auto",
-                    click: "close",
-                    wheel: "slide",
-                },
-                on: {
-                    init: () => {
-                        console.log("Fancybox initialized");
-                    },
-                },
-            });
-            fancyboxInitialized.current = true;
-        }
-
-        return () => {
-            Fancybox.unbind("[data-fancybox='gallery-onex']");
-            Fancybox.close();
-        };
+        return bindGallery("[data-fancybox='gallery-onex']");
     }, []);
 
     useEffect(() => {
@@ -64,31 +32,6 @@ const OnexBanquet = ({ onexData }) => {
             setIsLoading(false);
         }
     }, [onexData]);
-    useEffect(() => {
-        if (banquetData?.images && fancyboxInitialized.current) {
-            setTimeout(() => {
-                Fancybox.unbind("[data-fancybox='gallery-onex']");
-                Fancybox.bind("[data-fancybox='gallery-onex']", {
-                    Thumbs: {
-                        autoStart: true,
-                    },
-                    Toolbar: {
-                        display: {
-                            left: ["infobar"],
-                            middle: ["zoomIn", "zoomOut", "toggle1to1", "rotateCCW", "rotateCW", "flipX", "flipY"],
-                            right: ["slideshow", "download", "thumbs", "close"],
-                        },
-                    },
-                    Images: {
-                        zoom: true,
-                        zoomOpacity: "auto",
-                        click: "close",
-                        wheel: "slide",
-                    },
-                });
-            }, 100);
-        }
-    }, [banquetData]);
 
     const galleryImages = banquetData?.images?.map((img, index) => ({
         id: img.id || index + 1,
@@ -178,15 +121,6 @@ const OnexBanquet = ({ onexData }) => {
                                                         href={image.src}
                                                         data-fancybox="gallery-onex"
                                                         data-src={image.src}
-                                                        onClick={(e) => {
-                                                            e.preventDefault();
-                                                            Fancybox.show([{
-                                                                src: image.src,
-                                                                type: "image"
-                                                            }], {
-                                                                Thumbs: { autoStart: true },
-                                                            });
-                                                        }}
                                                     >
                                                         <Image
                                                             src={image.src}

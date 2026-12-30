@@ -1,7 +1,5 @@
 "use client";
 import React, { useEffect, useMemo, useState } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import { LeftShapeSVG, RightShapeSVG } from '../SVG/BannerShapes';
 import {
     Carousel,
@@ -64,7 +62,7 @@ export const Testimonials = ({ initialTestimonials = [] }) => {
                             <p className="testimonials-flex mb-2">
                                 <LeftShapeSVG/>
                                 <a href="https://www.tripadvisor.in/Hotel_Review-g297685-d23708537-Reviews-The_Elegance_Hotel-Varanasi_Varanasi_District_Uttar_Pradesh.html" target="_blank" rel="noopener noreferrer" aria-label="Tripadvisor Logo">
-                                    <img src="/assets/dev-img/Tripadvisor-Logo.webp" alt="Tripadvisor Logo" />
+                                    <img loading="lazy" src="/assets/dev-img/Tripadvisor-Logo.webp" alt="Tripadvisor Logo" />
                                 </a>
                                 <RightShapeSVG/>
                             </p>
@@ -81,6 +79,7 @@ export const Testimonials = ({ initialTestimonials = [] }) => {
                         className="col-12 col-lg-8">
                         <Carousel
                             className="w-full"
+                            aria-label="Guest reviews"
                             opts={{
                                 loop: true,
                                 align: "center",

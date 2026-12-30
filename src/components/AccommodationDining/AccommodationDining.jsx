@@ -4,6 +4,7 @@ import { imageTosvg } from '@/utils/imageToSvg';
 import EnquiryModal from '../EnquiryModal/EnquiryModal';
 import RoomBookingModal from '../Booking/RoomBookingModal';
 import { matchRoomType } from '@/lib/rooms';
+import LazyBackground from '../LazyBackground/LazyBackground';
 
 import {
     Carousel,
@@ -44,10 +45,10 @@ export const AccommodationDining = () => {
         {
             id: 4,
             bigImage: "/assets/dev-img/accommodation/big-img/sapphire-banquet.webp",
-            logo: "/assets/dev-img/accommodation/onex-logo.jpg",
+            logo: "/assets/dev-img/sapphire.webp",
             title: "Sapphire Banquet",
             subtitle: "For all Events",
-            description: "The Elegance Hotel offers you Onex Banquet, the Best Banquet in Varanasi near DLW and BHU. If you have a Engagement, Birthday Party, Reception, Family Get Together, Wedding Anniversary, Ring Ceremony, Sangeet & Mehandi Function."
+            description: "Sapphire Banquet is an indoor, air-conditioned hall at The Elegance Hotel, near DLW and BHU. It suits engagements, birthday parties, receptions, family get-togethers, anniversaries, ring ceremonies, and Sangeet & Mehandi functions."
         },
         {
             id: 5,
@@ -60,11 +61,9 @@ export const AccommodationDining = () => {
     return (
         <>
             <section className="section-amenities padding-tb-50 about-bg-first text-bg-white accomndation-section relative overflow-hidden">
-               <div
+                <LazyBackground
                     className="absolute inset-0 bg-cover bg-center"
-                    style={{
-                        backgroundImage: "url(/assets/dev-img/bg.webp)"
-                    }}
+                    image="/assets/dev-img/bg.webp"
                 />
                 <div className="absolute inset-0 bg-black/70" />
                 <div className="relative z-10">
@@ -100,6 +99,7 @@ export const AccommodationDining = () => {
                             >
                                 <Carousel
                                     className="w-full"
+                                    aria-label="Accommodation and dining"
                                     opts={{
                                         loop: true,
                                         align: "start",
@@ -122,6 +122,7 @@ export const AccommodationDining = () => {
                                                             <img
                                                                 src={item.bigImage}
                                                                 alt={item.title}
+                                                                loading="lazy"
                                                                 className="w-full h-full object-cover"
                                                             />
                                                         </div>
@@ -131,7 +132,7 @@ export const AccommodationDining = () => {
                                                             <div className="inner-banner">
                                                                 {item.logo && (
                                                                     <div className="acco-logo-area">
-                                                                        <img src={item.logo} alt={`${item.title} logo`} />
+                                                                        <img loading="lazy" src={item.logo} alt={`${item.title} logo`} />
                                                                     </div>
                                                                 )}
                                                                 <h4>{item.title}</h4>
@@ -139,13 +140,13 @@ export const AccommodationDining = () => {
                                                             </div>
                                                             <p>{item.description}</p>
                                                             <div className="amenities-btn">
-                                                                <a className="rx-btn-two rounded cursor-pointer"  
+                                                                <button type="button" className="rx-btn-two rounded cursor-pointer"  
                                                                     onClick={() => {
                                                                         setTitle(item.title)
                                                                         setIsModalOpen(true)
                                                                     }}>
                                                                     Book Now
-                                                                </a>
+                                                                </button>
                                                             </div>
                                                         </div>
                                                     </div>

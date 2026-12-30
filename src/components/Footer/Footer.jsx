@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import CurrentYear from './CurrentYear';
 import { SITE_INFO } from '@/lib/siteInfo';  
 import FooterPhoneNumbers from './FooterPhoneNumbers/FooterPhoneNumbers';  
 const Footer = () => {
@@ -30,6 +31,7 @@ const Footer = () => {
                                                 <a
                                                     target="_blank" rel="noopener noreferrer"
                                                     href="https://www.facebook.com/theelegancehotel/"
+                                                    aria-label="The Elegance on Facebook"
                                                 >
                                                     <i className="ri-facebook-line" />
                                                 </a>
@@ -38,12 +40,13 @@ const Footer = () => {
                                                 <a
                                                     target="_blank" rel="noopener noreferrer"
                                                     href="https://www.instagram.com/theelegancehotel/"
+                                                    aria-label="The Elegance on Instagram"
                                                 >
                                                     <i className="ri-instagram-line" />
                                                 </a>
                                             </div>
                                             <div className="rx-inner-footer-logo">
-                                                <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance">
+                                                <a href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance" aria-label="Chat with us on WhatsApp">
                                                     <i className="ri-whatsapp-line" />
                                                 </a>
                                             </div>
@@ -121,7 +124,7 @@ const Footer = () => {
                                 <div className="rx-footer-inner-contact">
                                     <div className="rx-footer-left-side-contact text-center">
                                         <p>
-                                            © 2025 <a href="#">www.theelegance.co.in</a>, All Rights
+                                            © <CurrentYear initial={new Date().getFullYear()} /> <a href="#">www.theelegance.co.in</a>, All Rights
                                             Reserved. | Website Designed &amp; Maintained by{" "}
                                             <a href="https://wizards.co.in/" target="_blank" rel="noopener noreferrer">
                                                 Wizards Next LLP.
@@ -138,14 +141,14 @@ const Footer = () => {
                 href="https://api.whatsapp.com/send?phone=+918810719088&text=Hi! I need your help with a booking for Hotel Elegance"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] text-white text-sm font-medium px-3 py-2 rounded-full shadow-lg hover:bg-[#1ebe5d] hover:shadow-xl transition-all duration-300"
+                className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#0c7f3f] text-white text-sm font-medium px-3 py-2 rounded-full shadow-lg hover:bg-[#0a6b35] hover:shadow-xl transition-all duration-300"
                 aria-label="Chat with us on WhatsApp"
             >
                 <i className="ri-whatsapp-line text-xl leading-none" />
                 <span>WhatsApp Us</span>
             </a>
             {/* Back to top  */}
-            <a href="#Top" className="back-to-top result-placeholder">
+            <a href="#Top" className="back-to-top result-placeholder" aria-label="Back to top">
                 <i className="ri-arrow-up-double-fill" />
                 <div className="back-to-top-wrap active-progress">
                     <svg viewBox="-1 -1 102 102">

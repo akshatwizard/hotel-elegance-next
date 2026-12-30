@@ -311,6 +311,7 @@ export default function ContactUsPage() {
                                                 src={SITE_INFO.mapEmbedUrl}
                                                 className="w-full h-[400px] rounded-lg"
                                                 title="Hotel Elegance Location"
+                                                loading="lazy"
                                             />
                                         </div>
                                     </div>

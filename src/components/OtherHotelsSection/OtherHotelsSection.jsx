@@ -16,10 +16,10 @@ const OtherHotelsSection = () => {
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[1fr_480px] shadow-sm hover:shadow-md transition-shadow">
                         <div className="p-3 flex flex-col gap-2.5 bg-[#9a5e2a] text-white lg:order-1 order-2">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-medium text-white/80 uppercase tracking-widest">
+                                <span className="text-xs font-medium text-white uppercase tracking-widest">
                                     Varanasi, Uttar Pradesh
                                 </span>
-                                <span className="text-4xl font-semibold text-white/60 leading-none">
+                                <span className="text-4xl font-semibold text-white/75 leading-none">
                                     01
                                 </span>
                             </div>
@@ -51,15 +51,15 @@ const OtherHotelsSection = () => {
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[1fr_480px] shadow-sm hover:shadow-md transition-shadow">
                         <div className="p-4 flex flex-col gap-2.5 bg-[#9a5e2a] text-white lg:order-1 order-2">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-medium text-white/80 uppercase tracking-widest">
+                                <span className="text-xs font-medium text-white uppercase tracking-widest">
                                     Varanasi, Uttar Pradesh
                                 </span>
-                                <span className="text-4xl font-semibold text-white/60 leading-none">
+                                <span className="text-4xl font-semibold text-white/75 leading-none">
                                     02
                                 </span>
                             </div>
                             <h2 className="text-2xl font-semibold text-white">Dev Residency </h2>
-                            <span className="text-[15px] font-medium text-white/80 uppercase tracking-widest">
+                            <span className="text-[15px] font-medium text-white uppercase tracking-widest">
                             (A UNIT OF THE ELEGANCE) 
                             </span>
                             <hr className="border-white/20 my-1" />                           

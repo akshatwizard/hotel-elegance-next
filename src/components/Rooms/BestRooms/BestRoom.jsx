@@ -48,7 +48,7 @@ export const BestRoom = () => {
                     >
                         <div className="rx-rooms-box-2">
                             <div className="rx-rooms-img">
-                                <img src="/assets/dev-img/room/suite-room.jpg" alt="Suite room at The Elegance Hotel, Varanasi" />
+                                <img loading="lazy" width={416} height={416} src="/assets/dev-img/room/suite-room.jpg" alt="Suite room at The Elegance Hotel, Varanasi" />
                                 <div className="inner-back-side">
                                     <div className="sub-title">
                                         <h5>Suite Room</h5>
@@ -63,13 +63,13 @@ export const BestRoom = () => {
                                         </ul>
                                     </div>
                                     <div className="rx-button flex justify-between items-center gap-2 w-full">
-                                        <a className="rx-btn-one cursor-pointer"  
+                                        <button type="button" className="rx-btn-one cursor-pointer"  
                                         onClick={() => {
                                             setTitle("Suite Room")
                                             setIsModalOpen(true)
                                             }}>
                                             Book Now
-                                        </a>
+                                        </button>
                                         <Link className="rx-btn-one cursor-pointer" href="hotel-rooms-in-varanasi/suite-room">
                                             View Details
                                         </Link>
@@ -81,7 +81,7 @@ export const BestRoom = () => {
                     <div className="col-lg-4 col-md-6 col-sm-12 col-12 mb-24">
                         <div className="rx-rooms-box-2">
                             <div className="rx-rooms-img">
-                                <img src="/assets/dev-img/room/premium-room.jpg" alt="Premium room at The Elegance Hotel, Varanasi" />
+                                <img loading="lazy" width={416} height={416} src="/assets/dev-img/room/premium-room.jpg" alt="Premium room at The Elegance Hotel, Varanasi" />
                                 <div className="inner-back-side">
                                     <div className="sub-title">
                                         <h5>Premium Rooms</h5>
@@ -96,13 +96,13 @@ export const BestRoom = () => {
                                         </ul>
                                     </div>
                                     <div className="rx-button flex justify-between items-center gap-2 w-full">
-                                        <a className="rx-btn-one cursor-pointer"  
+                                        <button type="button" className="rx-btn-one cursor-pointer"  
                                         onClick={() => {
                                             setTitle("Premium Rooms")
                                             setIsModalOpen(true)
                                             }}>
                                             Book Now
-                                        </a>
+                                        </button>
                                         <Link className="rx-btn-one cursor-pointer" href="hotel-rooms-in-varanasi/premium-room">
                                             View Details
                                         </Link>
@@ -114,7 +114,7 @@ export const BestRoom = () => {
                     <div className="col-lg-4 col-md-6 col-sm-12 col-12 mb-24">
                         <div className="rx-rooms-box-2">
                             <div className="rx-rooms-img">
-                                <img src="/assets/dev-img/room/standard-room.jpg" alt="Standard room at The Elegance Hotel, Varanasi" />
+                                <img loading="lazy" width={416} height={416} src="/assets/dev-img/room/standard-room.jpg" alt="Standard room at The Elegance Hotel, Varanasi" />
                                 <div className="inner-back-side">
                                     <div className="sub-title">
                                         <h5>Standard Rooms</h5>
@@ -129,15 +129,14 @@ export const BestRoom = () => {
                                         </ul>
                                     </div>
                                     <div className="rx-button flex justify-between items-center gap-2 w-full">
-                                        <a
+                                        <button type="button"
                                             className="rx-btn-one cursor-pointer"
                                             onClick={() => {
                                                 setTitle("Standard Rooms");
                                                 setIsModalOpen(true);
-                                            }}
-                                        >
+                                            }}>
                                             Book Now
-                                        </a>
+                                        </button>
                                         <Link className="rx-btn-one cursor-pointer" href="hotel-rooms-in-varanasi/standard-room">
                                             View Details
                                         </Link>
