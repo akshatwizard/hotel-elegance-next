@@ -16,6 +16,16 @@ const OLD_PAGES = {
   "/khidkiya-ghat": "/near-by-place/khidkiya-ghat",
   "/kaal-bhairav-temple": "/near-by-place/kaal-bhairav-temple",
   "/banaras-hindu-university": "/near-by-place/banaras-hindu-university",
+  "/best-wedding-hotel-in-varanasi": "/best-banquet-budget-varanasi",
+  "/varanasi-hotel-elegance-contact": "/contact",
+  // Unfinished links that two blog posts carried until 29 December 2026.
+  "/blog/add-link-to-sankat-mochan-blog": "/blog/sankat-mochan-hanuman-temple-varanasi-timings-history-and-visitor-guide",
+  "/blog/add-link-to-boat-ride-page": "/blog/dev-deepawali-boat-booking-2026-price-timing-and-tips",
+  "/blog/add-link-to-ghats-page": "/blog/a-complete-guide-to-varanasis-ghats",
+  "/blog/add-link-to-ramnagar-fort-blog": "/blog/ramnagar-fort-history-museum-timings-and-visiting-guide",
+  "/blog/add-link-to-temple-dress-page": "/blog/kashi-vishwanath-sugam-darshan-2027-online-booking-tickets-entry-gates-and-visitor-tips",
+  // Mistyped address with an extra dash at the end.
+  "/blog/varanasi-in-december-weather-fog-what-to-pack-and-things-to-do-": "/blog/varanasi-in-december-weather-fog-what-to-pack-and-things-to-do",
 };
 
 const nextConfig = {
