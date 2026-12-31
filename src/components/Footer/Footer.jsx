@@ -125,7 +125,7 @@ const Footer = () => {
                                     <div className="rx-footer-left-side-contact text-center">
                                         <p>
                                             © <CurrentYear initial={new Date().getFullYear()} /> <a href="#">www.theelegance.co.in</a>, All Rights
-                                            Reserved. | Website Designed &amp; Maintained by{" "}
+                                            Reserved. | <Link href="/privacy-policy">Privacy Policy</Link> | Website Designed &amp; Maintained by{" "}
                                             <a href="https://wizards.co.in/" target="_blank" rel="noopener noreferrer">
                                                 Wizards Next LLP.
                                             </a>
