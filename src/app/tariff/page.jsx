@@ -6,6 +6,8 @@ import { imageTosvg } from '@/utils/imageToSvg';
 import { CardBody, CardContainer, CardItem } from '@/components/ui/3d-card';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 import RoomBookingModal from '@/components/Booking/RoomBookingModal';
+import WhatsappButton from '@/components/Booking/WhatsappButton';
+import { matchRoomType } from '@/lib/rooms';
 export default function tariffPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [title, setTitle] = useState("");
@@ -164,6 +166,7 @@ export default function tariffPage() {
                                                             </CardItem>
                                                         </div>
                                                     </div>
+                                                    <p className="mt-2 text-sm text-gray-600">Breakfast included. GST extra.</p>
                                                     <CardItem
                                                         translateZ={40}
                                                         as="button"
@@ -181,6 +184,7 @@ export default function tariffPage() {
                                                         Book Now
                                                         <span className="ml-2">→</span>
                                                     </CardItem>
+                                                    <WhatsappButton room={matchRoomType(room.title)} className="w-full mt-3" />
                                                 </div>
                                             </div>
                                             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent 

@@ -7,6 +7,7 @@ import { imageTosvg } from '@/utils/imageToSvg';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 
 import RoomBookingModal from '@/components/Booking/RoomBookingModal';
+import WhatsappButton from '@/components/Booking/WhatsappButton';
 import {
     Carousel,
     CarouselContent,
@@ -144,7 +145,7 @@ export default function RoomDetailPage() {
                                     <div className="flex items-center gap-4 text-gray-600">
                                         <span className="flex items-center gap-2">
                                             <MapPin className="w-5 h-5 text-[#aa833f]" />
-                                            5 min from Banaras Railway Station
+                                            5 min from Banaras Railway Station, 15 min from BHU
                                         </span>
                                         <span className="flex items-center gap-2">
                                             <Heart className="w-5 h-5 text-[#aa833f]" />
@@ -157,6 +158,16 @@ export default function RoomDetailPage() {
                                     <div className="text-3xl font-bold text-[#000]">
                                         ₹{room.price.toLocaleString()}
                                         <span className="text-lg font-normal"> / night</span>
+                                    </div>
+                                    <p className="mt-1 text-sm text-gray-600">Breakfast included. GST extra.</p>
+                                    <div className="flex gap-3 mt-3 lg:justify-end">
+                                        <button
+                                            onClick={handleBookNow}
+                                            className="flex-1 lg:flex-none bg-[#aa833f] hover:bg-[#410f06] text-white py-3 px-6 rounded font-semibold transition-all duration-300 shadow-lg"
+                                        >
+                                            Book Now
+                                        </button>
+                                        <WhatsappButton room={room.title} className="flex-1 lg:flex-none" />
                                     </div>
                                 </div>
                             </div>
@@ -384,6 +395,7 @@ export default function RoomDetailPage() {
                                         >
                                             Book Now
                                         </button>
+                                        <WhatsappButton room={room.title} className="w-full mt-3 rounded-xl!" />
                                     </div>
                                 </div>
 
