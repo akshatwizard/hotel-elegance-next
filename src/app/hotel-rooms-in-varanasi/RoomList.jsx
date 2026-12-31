@@ -6,6 +6,7 @@ import { imageTosvg } from '@/utils/imageToSvg';
 import Breadcrumb from '@/components/Breadcrumb/Breadcrumb';
 import EnquiryModal from '@/components/EnquiryModal/EnquiryModal';
 import RoomBookingModal from '@/components/Booking/RoomBookingModal';
+import WhatsappButton from '@/components/Booking/WhatsappButton';
 import Link from 'next/link';
 import {
     Bed,
@@ -39,6 +40,8 @@ export const metadata = {
     title: 'Comfortable Hotel Rooms in Varanasi at Best Prices | Elegance',
     description: 'Looking for comfortable hotel rooms in Varanasi? Enjoy modern amenities, peaceful stays, and great value at The Elegance. Book your stay today.',
 }
+const lowestPrice = Math.min(...roomsData.rooms.map((room) => room.price));
+
 export default function RoomsListPage() {
     const [bookingRoom, setBookingRoom] = useState(null);
     const [isOfferOpen, setIsOfferOpen] = useState(false);
@@ -92,6 +95,22 @@ export default function RoomsListPage() {
                                        {roomsData.pageContent.title}
                                     </h2>
                                 </div>
+                            </div>
+                        </div>
+                        {/* Phones: price and booking before the long introduction */}
+                        <div className="lg:hidden mb-6 p-4 bg-white rounded-2xl shadow-lg border border-amber-100">
+                            <p className="text-black">
+                                <span className="text-2xl font-bold">From ₹{lowestPrice.toLocaleString("en-IN")}</span> / night
+                            </p>
+                            <p className="mb-3! text-sm text-gray-600">Breakfast included. GST extra.</p>
+                            <div className="flex gap-3">
+                                <button
+                                    onClick={() => setBookingRoom("")}
+                                    className="flex-1 bg-[#aa833f] text-white py-3 px-4 rounded font-semibold shadow-lg"
+                                >
+                                    Book Now
+                                </button>
+                                <WhatsappButton className="flex-1" />
                             </div>
                         </div>
                         <div>
@@ -169,6 +188,10 @@ export default function RoomsListPage() {
                                             );
                                         })}
                                     </div>
+                                    <p className="mb-3! text-black">
+                                        <span className="text-xl font-bold">₹{room.price.toLocaleString("en-IN")}</span> / night
+                                        <span className="block text-sm text-gray-600">Breakfast included. GST extra.</span>
+                                    </p>
                                     <div className="flex gap-3">
                                         <button
                                             onClick={() => setBookingRoom(room.title)}
@@ -183,6 +206,7 @@ export default function RoomsListPage() {
                                             View Details
                                         </Link>
                                     </div>
+                                    <WhatsappButton room={room.title} className="w-full mt-3" />
                                 </div>
                             </div>
                         ))}

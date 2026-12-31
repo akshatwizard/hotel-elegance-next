@@ -3,6 +3,20 @@
 // rooms, tariff, facilities and near-by-place pages. Banquet prices,
 // parking capacity and music cut-off time are deliberately NOT shown.
 
+const hotelDistances = {
+  title: "Distance from the hotel",
+  list: [
+    "Banaras Railway Station: around 5 minutes",
+    "Varanasi Junction (Cant): around 20 minutes",
+    "BHU main gate: about 4.5 km, around 15 minutes",
+    "Sankat Mochan Temple: about 4.5 km",
+    "Assi Ghat: about 5 to 6 km, around 25 minutes",
+    "Kashi Vishwanath Temple: about 6 km, around 30 minutes",
+    "Dashashwamedh Ghat: about 6 km",
+    "Sarnath: about 13 km, around 40 minutes",
+  ],
+};
+
 export const banquetGuide = {
   heading: "Banquet Hall in Varanasi for Weddings, Receptions and Parties",
   intro: [
@@ -135,19 +149,7 @@ export const roomsGuide = {
         "Parking for guests' cars",
       ],
     },
-    {
-      title: "Distance from the hotel",
-      list: [
-        "Banaras Railway Station: around 5 minutes",
-        "Varanasi Junction (Cant): around 20 minutes",
-        "BHU main gate: about 4.5 km, around 15 minutes",
-        "Sankat Mochan Temple: about 4.5 km",
-        "Assi Ghat: about 5 to 6 km, around 25 minutes",
-        "Kashi Vishwanath Temple: about 6 km, around 30 minutes",
-        "Dashashwamedh Ghat: about 6 km",
-        "Sarnath: about 13 km, around 40 minutes",
-      ],
-    },
+    hotelDistances,
     {
       title: "Booking policy",
       body: [
@@ -165,6 +167,14 @@ export const roomsGuide = {
     {
       q: "Is The Elegance a 4-star hotel?",
       a: "Yes. The Elegance is a 4-star boutique hotel on DLW Road, near Banaras Railway Station and BHU.",
+    },
+    {
+      q: "What is the price of a hotel room at The Elegance, Varanasi?",
+      a: "Standard Rooms start from ₹5,000, Premium Rooms from ₹6,000 and Suites from ₹7,500 per night. Breakfast is included and GST is extra.",
+    },
+    {
+      q: "How far is the hotel from Banaras Railway Station?",
+      a: "Around 5 minutes. The hotel is on DLW Road. Varanasi Junction (Cant) is around 20 minutes away.",
     },
     {
       q: "Which room is best for two friends or a parent and child?",
@@ -432,6 +442,8 @@ const commonRoomFaqs = [
   { q: "Is breakfast included?", a: "Yes. Breakfast is included in the room tariff for all in-house guests." },
   { q: "What are the check-in and check-out times?", a: "Check-in is at 12:00 PM and check-out is at 11:00 AM." },
   { q: "Can I add an extra bed?", a: "Yes. An extra bed costs ₹1,500 per night." },
+  { q: "How far is the hotel from Banaras Railway Station and BHU?", a: "Banaras Railway Station is around 5 minutes away. The BHU main gate is about 4.5 km, around 15 minutes by taxi." },
+  { q: "Are station pickup and parking available?", a: "Yes. Pickup and drop service and guest parking are both available. Tell us your arrival details when you book." },
   { q: "How do I book?", a: "Use the Book Now button, send an enquiry from this page, or message us on WhatsApp. To confirm, 50% of the tariff is paid at least three days before check-in." },
   { q: "Do you have weekend, extended stay or group booking offers?", a: "For Weekend, Extended Stay or Group Booking offers, please contact the Hotel Administration." },
 ];
@@ -453,6 +465,19 @@ const included = [
   "Pickup and drop service and parking",
 ];
 
+export const tariffGuide = {
+  heading: "What your room tariff includes",
+  intro: [
+    "Rooms at The Elegance start from ₹5,000 per night for a Standard Room, ₹6,000 for a Premium Room with twin beds and ₹7,500 for a Suite. Breakfast is included with every room, and GST is added to the bill.",
+  ],
+  sections: [{ title: "Included with your stay", list: included }, hotelDistances],
+  links: [...roomLinks("/tariff"), { href: "/hotel-rooms-in-varanasi", label: "Compare all rooms" }],
+  faqs: [
+    { q: "What is the lowest room price at The Elegance?", a: "Standard Rooms start from ₹5,000 per night, with breakfast included. GST is extra." },
+    ...commonRoomFaqs,
+  ],
+};
+
 export const roomGuides = {
   "standard-room": {
     heading: "Standard Room near Banaras Railway Station, Varanasi",
@@ -468,7 +493,7 @@ export const roomGuides = {
       { label: "Breakfast", value: "Included" },
       { label: "Rooms of this type", value: "19" },
     ],
-    sections: [{ title: "Included with your stay", list: included }],
+    sections: [{ title: "Included with your stay", list: included }, hotelDistances],
     links: roomLinks("standard-room"),
     faqs: [
       { q: "Who is the Standard Room best for?", a: "Solo travellers, couples and business guests who want a clean, comfortable double room near Banaras Railway Station and BHU." },
@@ -489,7 +514,7 @@ export const roomGuides = {
       { label: "Breakfast", value: "Included" },
       { label: "Rooms of this type", value: "6" },
     ],
-    sections: [{ title: "Included with your stay", list: included }],
+    sections: [{ title: "Included with your stay", list: included }, hotelDistances],
     links: roomLinks("premium-room"),
     faqs: [
       { q: "Does the Premium Room have separate beds?", a: "Yes. The Premium Room has two twin beds." },
@@ -510,7 +535,7 @@ export const roomGuides = {
       { label: "Breakfast", value: "Included" },
       { label: "Rooms of this type", value: "2" },
     ],
-    sections: [{ title: "Included with your stay", list: included }],
+    sections: [{ title: "Included with your stay", list: included }, hotelDistances],
     links: roomLinks("suite-room"),
     faqs: [
       { q: "How many Suites does the hotel have?", a: "Two. Book early for festival dates and weekends." },
@@ -556,6 +581,25 @@ export function blogStayBlock(slug = "") {
       { href: "/near-by-place", label: "Places near the hotel" },
     ],
   };
+}
+
+// One sentence with a link to the rooms page, placed inside the article itself.
+// Skipped for wedding and restaurant posts, and where the post already links there.
+const ROOMS_PATH = "/hotel-rooms-in-varanasi";
+
+export function addRoomsLink(html, slug = "") {
+  const s = slug.toLowerCase();
+  if (html.includes(ROOMS_PATH) || /banquet|wedding|marriage|urban-chaupal/.test(s)) return html;
+  const lm = LANDMARKS.find((l) => l.match.test(s));
+  const [km, time] = lm ? lm.dist.split(", ") : []; // "about 6 km, around 30 minutes"
+  const where = lm ? `${km} from ${lm.name}${time ? `, ${time} by taxi` : ""}` : "around 5 minutes from Banaras Railway Station";
+  const sentence =
+    `<p>Planning to stay the night? The Elegance is ${where}. ` +
+    `See our <a href="${ROOMS_PATH}"><u>hotel rooms in Varanasi</u></a>, from ₹5,000 a night with breakfast included.</p>`;
+  // Before the first main heading that comes after the opening section, so the
+  // answer a reader came for stays on top. Short posts get it at the end.
+  const at = [...html.matchAll(/<h2[\s>]/gi)].map((m) => m.index).find((i) => i > 1000);
+  return at === undefined ? html + sentence : html.slice(0, at) + sentence + html.slice(at);
 }
 
 // Extra guide content for blog posts already close to page one for room searches.

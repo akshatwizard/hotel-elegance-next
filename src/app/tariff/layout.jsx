@@ -1,4 +1,6 @@
 import { buildMetadata } from "@/utils/metadata";
+import SeoGuide from "@/components/SeoGuide/SeoGuide";
+import { tariffGuide } from "@/data/seoContent";
 export const metadata = buildMetadata({
   title: "Hotel Room Tariff in Varanasi",
   description:
@@ -10,6 +12,7 @@ export default function TariffLayout({ children }) {
   return (
     <>
       {children}
+      <SeoGuide content={tariffGuide} />
     </>
   );
 }

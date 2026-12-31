@@ -8,7 +8,7 @@ import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import BlogDetailsPage from "./BlogDetailsPage";
 import BlogStay from "@/components/BlogStay/BlogStay";
 import SeoGuide from "@/components/SeoGuide/SeoGuide";
-import { blogGuides } from "@/data/seoContent";
+import { addRoomsLink, blogGuides } from "@/data/seoContent";
 async function getBlogDetails(slug) {
     try {
         const apiUrl = `${API_BASE}/blog/${slug}`;
@@ -44,7 +44,7 @@ export default async function Page({ params }) {
     if (!blogRes?.status) notFound();
     const blog = {
         ...blogRes.data,
-        content: cleanHtml(blogRes.data.content),
+        content: addRoomsLink(cleanHtml(blogRes.data.content), slug),
         paragraphs: blogRes.data.paragraphs?.map((p) => ({ ...p, content: cleanHtml(p.content) })),
     };
     return (
