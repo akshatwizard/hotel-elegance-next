@@ -568,7 +568,7 @@ export const blogGuides = {
     facts: [
       { label: "Assi Ghat, morning", value: "Around 5:00 AM (Mar to Oct), 5:30 AM (Nov to Feb)" },
       { label: "Assi Ghat, evening", value: "Around 6:30 to 7:00 PM (Mar to Oct), 6:00 PM (Nov to Feb)" },
-      { label: "Dashashwamedh Ghat", value: "Every evening, soon after sunset" },
+      { label: "Dashashwamedh Ghat, evening", value: "Around 6:30 to 7:00 PM (Mar to Oct), 6:00 PM (Nov to Feb)" },
     ],
     links: [
       { href: "/near-by-place/assi-ghat", label: "Assi Ghat from the hotel" },

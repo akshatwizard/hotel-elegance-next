@@ -8,6 +8,16 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+// Pages of the old website that visitors still open -> the page that replaced them.
+// Next.js ignores upper and lower case here, so /Khidkiya-ghat and /khidkiya-ghat both work.
+const OLD_PAGES = {
+  "/varanasi-hotel-low-tarriff": "/tariff",
+  "/best-hotel-facilities-varanasi": "/facilities",
+  "/khidkiya-ghat": "/near-by-place/khidkiya-ghat",
+  "/kaal-bhairav-temple": "/near-by-place/kaal-bhairav-temple",
+  "/banaras-hindu-university": "/near-by-place/banaras-hindu-university",
+};
+
 const nextConfig = {
   htmlLimitedBots: /.*/,
   poweredByHeader: false,
@@ -46,6 +56,11 @@ const nextConfig = {
         destination: "https://www.theelegance.co.in/:path*",
         permanent: true,
       },
+      // Before the general .php rule, so an old .php address moves in one step.
+      ...Object.entries(OLD_PAGES).flatMap(([from, destination]) => [
+        { source: from, destination, permanent: true },
+        { source: `${from}.php`, destination, permanent: true },
+      ]),
       // Old PHP site URLs still indexed by Google -> new clean URLs.
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/:path*.php", destination: "/:path*", permanent: true },
